@@ -206,7 +206,7 @@
           Start 1 Month Free <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
         <a href="#dashboard" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-base transition inline-flex items-center justify-center gap-2">
-          <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400"></i> Try Demo Journal
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400"></i> Open Live Journal
         </a>
       </div>
 
@@ -243,8 +243,8 @@
         <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-obsidian-850 border-b border-white/10">
           <div class="flex items-center gap-2.5 flex-wrap">
             <span class="text-xs font-bold text-white">Fundatrix Journal</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-brand-600/20 text-brand-300 border border-brand-500/30">Interactive Sample Data</span>
-            <span id="storage-badge" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Storage: Local Preview / Ready for Google Drive</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-brand-600/20 text-brand-300 border border-brand-500/30">Live Cloud Sync</span>
+            <span id="storage-badge" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Storage: Sign in to sync</span>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <input type="file" id="csv-file-input" accept=".csv,.html,.htm,.xlsx" class="hidden" onchange="handleUniversalImport(event)" />
@@ -476,7 +476,7 @@
           <div id="my-friend-preview" class="space-y-3 text-sm"></div>
         </div>
 
-        <!-- Live Friends List (No Fake Names) -->
+        <!-- Live Friends List -->
         <div class="card-surface rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -493,7 +493,7 @@
         </div>
       </div>
 
-      <!-- Community Groups (Coming Soon — Modular Future Section) -->
+      <!-- Community Groups -->
       <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="card-surface rounded-2xl p-6">
           <div class="flex items-center justify-between mb-3">
@@ -527,9 +527,9 @@
             <div class="p-3 rounded-xl bg-obsidian-950 border border-white/10">
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-semibold text-white">30-Day Journal Streak</span>
-                <span class="text-amber-300 font-bold">12 / 30 Days</span>
+                <span class="text-amber-300 font-bold">0 / 30 Days</span>
               </div>
-              <div class="h-2 rounded-full bg-obsidian-800 overflow-hidden"><div class="h-full bg-amber-400 w-[40%]"></div></div>
+              <div class="h-2 rounded-full bg-obsidian-800 overflow-hidden"><div class="h-full bg-amber-400 w-[0%]"></div></div>
             </div>
           </div>
           <div class="mt-4 text-[11px] text-slate-500">Group owners bringing 25+ active traders can unlock custom community badges.</div>
@@ -560,7 +560,6 @@
           <p class="mt-3 text-slate-300 text-sm leading-relaxed">
             Every new Google account gets <strong>30 days free</strong> automatically. Share your personal referral link — once <strong>10 unique traders</strong> sign in with Google and log at least 1 trade, our tamper-proof Cloud Function unlocks <strong>+90 days free access</strong>.
           </p>
-
         </div>
 
         <div class="rounded-2xl bg-obsidian-950 border border-white/10 p-6 space-y-5">
@@ -739,7 +738,7 @@
     </div>
   </footer>
 
-  <!-- Logged-In Trader Workspace (Polished Desktop Sidebar + Mobile Bottom Nav) -->
+  <!-- Logged-In Trader Workspace -->
   <div id="logged-in-app" class="hidden fixed inset-0 z-50 bg-obsidian-950 overflow-y-auto">
     <!-- Top App Bar -->
     <div class="sticky top-0 z-30 glass-nav px-3 sm:px-6 h-[58px] sm:h-16 flex items-center justify-between gap-2">
@@ -752,11 +751,11 @@
             <span class="font-extrabold text-[13px] sm:text-base brand-multicolor whitespace-nowrap">Fundatrix</span>
             <span class="font-bold text-[10px] sm:text-base brand-multicolor whitespace-nowrap">Journal</span>
           </div>
-          <a href="#donate" onclick="signOutDemo(); setTimeout(()=>document.getElementById('donate').scrollIntoView({behavior:'smooth'}),80);" class="sm:hidden inline-flex items-center gap-0.5 text-[9px] font-bold text-emerald-300 mt-0.5 leading-none">
+          <a href="#donate" onclick="document.getElementById('logged-in-app').classList.add('hidden'); setTimeout(()=>document.getElementById('donate').scrollIntoView({behavior:'smooth'}),80);" class="sm:hidden inline-flex items-center gap-0.5 text-[9px] font-bold text-emerald-300 mt-0.5 leading-none">
             <i data-lucide="heart" class="w-2.5 h-2.5"></i> Donate
           </a>
         </div>
-        <a href="#donate" onclick="signOutDemo(); setTimeout(()=>document.getElementById('donate').scrollIntoView({behavior:'smooth'}),80);" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold shrink-0">
+        <a href="#donate" onclick="document.getElementById('logged-in-app').classList.add('hidden'); setTimeout(()=>document.getElementById('donate').scrollIntoView({behavior:'smooth'}),80);" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold shrink-0">
           <i data-lucide="heart" class="w-3 h-3"></i> Donate
         </a>
       </div>
@@ -787,7 +786,7 @@
         <button type="button" data-view="profile" onclick="switchAppView('profile')" class="app-nav-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left inline-flex items-center gap-2.5"><i data-lucide="user-cog" class="w-4 h-4"></i> Profile</button>
       </aside>
 
-      <!-- Mobile Horizontal Quick Pills (Secondary views) -->
+      <!-- Mobile Horizontal Quick Pills -->
       <div class="flex lg:hidden gap-1.5 overflow-x-auto pb-1">
         <button type="button" data-view="reports" onclick="switchAppView('reports')" class="app-nav-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border border-white/10">Reports</button>
         <button type="button" data-view="challenges" onclick="switchAppView('challenges')" class="app-nav-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border border-white/10">Challenges</button>
@@ -817,7 +816,7 @@
     <div class="card-surface bg-obsidian-900 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
       <button type="button" onclick="closeModal('auth-modal')" class="absolute right-4 top-4 text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
       <h3 class="text-2xl font-extrabold text-white">Sign in with Google</h3>
-      <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Get <strong>1 Month Free Access</strong> instantly. Your heavy trade logs are saved privately inside your own private Google Drive storage — not on our servers.</p>
+      <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Get <strong>1 Month Free Access</strong> instantly. Your trades sync securely with your Google account via Firebase.</p>
       <button type="button" onclick="handleDemoGoogleSignIn()" class="mt-6 w-full py-3 px-4 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-100 transition flex items-center justify-center gap-2">
         <i data-lucide="shield" class="w-4 h-4 text-brand-600"></i> Continue with Google ID
       </button>
@@ -868,11 +867,11 @@
       <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
         <p><strong>Effective Date:</strong> December 19, 2026</p>
         <div><h4 class="font-bold text-white mb-1">1. Information We Collect</h4><p>When you sign in with Google, we receive your basic Google profile identifier (UID), display name, and email address solely for authentication, referral tracking, and access expiry management.</p></div>
-        <div><h4 class="font-bold text-white mb-1">2. Where Your Trade Data Lives</h4><p>Heavy trading journal records (trades, notes, screenshots, CSV logs) are stored directly inside your own <strong>Google Drive hidden appDataFolder</strong> (with optional local browser cache). Fundatrix Journal cannot browse your other personal Google Drive files.</p></div>
+        <div><h4 class="font-bold text-white mb-1">2. Where Your Trade Data Lives</h4><p>Your trade logs and account settings are stored securely under your private user ID in Cloud Firestore and synced in real time only while authenticated with your Google account.</p></div>
         <div><h4 class="font-bold text-white mb-1">3. Friends Visibility &amp; Privacy Controls</h4><p>Nothing is shared with Friends by default unless you explicitly turn ON individual toggles (e.g., Win Rate, Net P&amp;L, Account Size, Setups, Symbols, Notes). Only those enabled summary metrics are synced to your public/friends profile card.</p></div>
         <div><h4 class="font-bold text-white mb-1">4. Security of Access &amp; Referral Data</h4><p>Protected account fields (<code>googleUid</code>, <code>referralCode</code>, <code>referralCount</code>, <code>accessExpiresAt</code>) are protected by strict Firestore Security Rules and updated exclusively by trusted server-side Cloud Functions.</p></div>
-        <div><h4 class="font-bold text-white mb-1">5. Data Deletion &amp; Export</h4><p>You may export your journal data as JSON at any time, revoke Google Drive access in your Google Account permissions, or request deletion of your metadata record.</p></div>
-        <div><h4 class="font-bold text-white mb-1">6. Third-Party Services</h4><p>We rely on Google Authentication, Google Drive API (<code>drive.appdata</code>), and Firebase Hosting / Cloud Firestore. We do not sell your personal or trading data to advertisers or third parties.</p></div>
+        <div><h4 class="font-bold text-white mb-1">5. Data Deletion &amp; Export</h4><p>You may export your journal data as JSON at any time, revoke Google access in your Google Account permissions, or request deletion of your metadata record.</p></div>
+        <div><h4 class="font-bold text-white mb-1">6. Third-Party Services</h4><p>We rely on Google Authentication and Firebase Hosting / Cloud Firestore. We do not sell your personal or trading data to advertisers or third parties.</p></div>
       </div>
     </div>
   </div>
@@ -894,15 +893,7 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-obsidian-800 border border-emerald-500/40 text-sm text-white shadow-2xl"></div>
 
   <script>
-    let trades = [
-      { id: 1, date: '2026-12-03', symbol: 'NQ1!', account: 'Apex', session: 'New York', setup: 'Opening Drive', side: 'Long', r: 2.2, pnl: 660 },
-      { id: 2, date: '2026-12-05', symbol: 'XAUUSD', account: 'FTMO', session: 'London', setup: 'ICT FVG Retest', side: 'Short', r: -1.0, pnl: -320 },
-      { id: 3, date: '2026-12-08', symbol: 'EURUSD', account: 'FTMO', session: 'Overlap', setup: 'Liquidity Sweep', side: 'Long', r: 2.5, pnl: 800 },
-      { id: 4, date: '2026-12-10', symbol: 'USDJPY', account: 'FTMO', session: 'Asian', setup: 'Range Break', side: 'Long', r: -0.8, pnl: -240 },
-      { id: 5, date: '2026-12-12', symbol: 'XAUUSD', account: 'FTMO', session: 'Overlap', setup: 'ICT FVG Retest', side: 'Long', r: 3.0, pnl: 960 },
-      { id: 6, date: '2026-12-15', symbol: 'ES1!', account: 'Apex', session: 'New York', setup: 'Break & Retest', side: 'Long', r: 1.8, pnl: 540 },
-      { id: 7, date: '2026-12-17', symbol: 'GBPUSD', account: 'FTMO', session: 'London', setup: 'Liquidity Sweep', side: 'Short', r: 1.9, pnl: 608 },
-    ];
+    let trades = [];
     let currentAccountFilter = 'all';
     let currentSessionFilter = 'all';
     let equityChart = null, sessionChart = null, replayChart = null, replayTimer = null, replayStep = 7;
@@ -956,13 +947,13 @@
         </div>`
       },
       drive: {
-        eyebrow: 'ZERO-COST ARCHITECTURE',
-        title: 'Stored in Your Own Google Drive',
-        desc: 'Instead of filling up a central database, Fundatrix Journal stores your heavy trade logs and notes inside your own Google Drive. We stay transparent and never store or sell your data.',
-        bullets: ['Transparent: your trades stay in your Google account', 'We never access your other Drive files', 'We never sell or share your personal data', 'Full ownership & 1-click JSON export'],
+        eyebrow: 'PRIVATE CLOUD ARCHITECTURE',
+        title: 'Real-Time Firestore Sync Per Google Account',
+        desc: 'Your trades, accounts, challenges, and reports are isolated under your Google UID and synced in real time across devices.',
+        bullets: ['Isolated per Google account (UID)', 'Real-time updates via onSnapshot', 'We never sell or share your personal data', 'Full ownership & 1-click JSON export'],
         visual: `<div class="rounded-2xl bg-obsidian-950 border border-white/10 p-5 space-y-2.5 text-xs">
-          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200"><strong>Your Google Drive:</strong> Full trades, notes &amp; journal JSON.</div>
-          <div class="p-3 rounded-xl bg-brand-600/10 border border-brand-500/30 text-brand-200"><strong>Firebase Firestore (Locked):</strong> googleUid, referralCount, accessExpiresAt &amp; opt-in Friend summary.</div>
+          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200"><strong>Your Trade Logs:</strong> Private under users/{uid}/trades.</div>
+          <div class="p-3 rounded-xl bg-brand-600/10 border border-brand-500/30 text-brand-200"><strong>Your Profile &amp; Accounts:</strong> Protected by Firestore Security Rules.</div>
         </div>`
       },
       brokers: {
@@ -992,9 +983,9 @@
     ];
 
     const faqs = [
-      { q: 'Where is my trading journal data stored?', a: 'We do not store your trading logs on our servers — your data lives in your own Google Drive storage, and we never sell it. Only minimal account/referral metadata is kept in Cloud Firestore.' },
-      { q: 'Can anyone cheat the 10-referral 3-month free offer?', a: 'No. In the Firebase + GitHub package, Firestore Security Rules block users from editing their own referralCount or accessExpiresAt fields. Only the server-side Cloud Function increments referrals after verifying a unique Google UID logged at least 1 trade.' },
-      { q: 'Are broker and prop firm auto-syncs live right now?', a: 'Live API auto-sync is marked Coming Soon (Phase 2). Today in Phase 1, you can log trades manually or upload CSV reports from MT4/MT5/Tradovate.' },
+      { q: 'Where is my trading journal data stored?', a: 'Your trading journal data is stored privately under your Google UID in Cloud Firestore and synced in real time across devices. We never sell your data.' },
+      { q: 'Can anyone cheat the 10-referral 3-month free offer?', a: 'No. In production, Firestore Security Rules block users from editing their own referralCount or accessExpiresAt fields. Only server-side verification increments referrals.' },
+      { q: 'Are broker and prop firm auto-syncs live right now?', a: 'Live API auto-sync is marked Coming Soon (Phase 2). Today in Phase 1, you can log trades manually or upload CSV/HTML/XLSX reports from MT4/MT5/Tradovate.' },
       { q: 'Do friends automatically see my profit and loss?', a: 'Never. In the Friends section, every metric has an individual Show/Hide toggle. Net P&L, Account Size, and Notes stay hidden unless you explicitly switch them ON.' },
     ];
 
@@ -1011,14 +1002,14 @@
 
     function renderDashboard() {
       const list = getFiltered();
-      const total = list.reduce((s, t) => s + t.pnl, 0);
+      const total = list.reduce((s, t) => s + (Number(t.pnl) || 0), 0);
       const wins = list.filter(t => t.pnl > 0);
       const losses = list.filter(t => t.pnl <= 0);
       const wr = list.length ? (wins.length / list.length) * 100 : 0;
       const gWin = wins.reduce((s, t) => s + t.pnl, 0);
       const gLoss = Math.abs(losses.reduce((s, t) => s + t.pnl, 0));
       const pf = gLoss > 0 ? gWin / gLoss : (gWin > 0 ? 9.99 : 0);
-      const avgR = list.length ? list.reduce((s, t) => s + t.r, 0) / list.length : 0;
+      const avgR = list.length ? list.reduce((s, t) => s + (Number(t.r) || 0), 0) / list.length : 0;
 
       const netEl = document.getElementById('kpi-net-pnl');
       netEl.textContent = fmtCurrency(total);
@@ -1050,15 +1041,15 @@
           <td class="py-2 pr-3 text-sky-300">${t.session}</td>
           <td class="py-2 pr-3 text-slate-300">${t.setup}</td>
           <td class="py-2 pr-3 font-medium ${t.side === 'Long' ? 'text-emerald-400' : 'text-rose-400'}">${t.side}</td>
-          <td class="py-2 pr-3 ${t.r >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${t.r >= 0 ? '+' : ''}${t.r.toFixed(1)}R</td>
+          <td class="py-2 pr-3 ${t.r >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${t.r >= 0 ? '+' : ''}${Number(t.r).toFixed(1)}R</td>
           <td class="py-2 pr-3 text-right font-bold ${t.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtCurrency(t.pnl)}</td>
-          <td class="py-2 pl-3 text-right"><button type="button" onclick="deleteTrade(${t.id})" class="text-slate-500 hover:text-rose-400">✕</button></td>
-        </tr>`).join('') || '<tr><td colspan="9" class="py-6 text-center text-slate-500">No trades match this filter.</td></tr>';
+          <td class="py-2 pl-3 text-right"><button type="button" onclick="deleteTrade('${String(t.id)}')" class="text-slate-500 hover:text-rose-400">✕</button></td>
+        </tr>`).join('') || '<tr><td colspan="9" class="py-6 text-center text-slate-500">No trades yet. Sign in with Google and log or import your trades.</td></tr>';
 
       // Equity Chart
       const labels = ['Start'], series = [0];
       let run = 0;
-      list.forEach(t => { run += t.pnl; labels.push(t.date.slice(5)); series.push(run); });
+      list.forEach(t => { run += t.pnl; labels.push(String(t.date || '').slice(5)); series.push(run); });
       if (equityChart) equityChart.destroy();
       const ctx = document.getElementById('heroEquityChart').getContext('2d');
       const g = ctx.createLinearGradient(0, 0, 0, 220);
@@ -1082,7 +1073,7 @@
 
       // Calendar Heatmap
       const byDay = {};
-      list.forEach(t => { const d = parseInt(t.date.slice(-2), 10); byDay[d] = (byDay[d] || 0) + t.pnl; });
+      list.forEach(t => { const d = parseInt(String(t.date || '').slice(-2), 10); if (!isNaN(d)) byDay[d] = (byDay[d] || 0) + t.pnl; });
       const weekdays = [1,2,3,4,5, 8,9,10,11,12, 15,16,17,18,19, 22,23,24,25,26];
       document.getElementById('pnl-calendar').innerHTML = weekdays.map(d => {
         const v = byDay[d];
@@ -1104,21 +1095,45 @@
       ['all','Asian','London','New York','Overlap'].forEach(k => document.getElementById(`sess-${k}`).className = k === s ? 'px-2.5 py-1 rounded-md bg-emerald-600 text-white font-medium' : 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white');
       renderDashboard();
     }
-    function deleteTrade(id) { trades = trades.filter(t => t.id !== id); renderDashboard(); showToast('Trade removed.'); }
+    function deleteTrade(id) {
+      const strId = String(id);
+      if (typeof window.fbDeleteTrade === 'function') {
+        window.fbDeleteTrade(strId);
+      } else {
+        trades = trades.filter(t => String(t.id) !== strId);
+        renderDashboard();
+        showToast('Trade removed.');
+      }
+    }
     function handleLogTrade(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      trades.push({ id: Date.now(), date: '2026-12-19', symbol: String(fd.get('symbol')).toUpperCase(), account: String(fd.get('account')), session: String(fd.get('session')), setup: String(fd.get('setup')), side: String(fd.get('side')), pnl: parseFloat(fd.get('pnl')) || 0, r: parseFloat(fd.get('rmult')) || 0 });
+      const newTrade = {
+        id: String(Date.now()),
+        date: new Date().toISOString().slice(0, 10),
+        symbol: String(fd.get('symbol')).toUpperCase(),
+        account: String(fd.get('account')),
+        session: String(fd.get('session')),
+        setup: String(fd.get('setup')),
+        side: String(fd.get('side')),
+        pnl: parseFloat(fd.get('pnl')) || 0,
+        r: parseFloat(fd.get('rmult')) || 0
+      };
       closeModal('log-trade-modal');
-      renderDashboard();
-      showToast('Trade saved! Saved to your private storage.');
+      if (typeof window.fbSaveTrade === 'function') {
+        window.fbSaveTrade(newTrade);
+      } else {
+        trades.push(newTrade);
+        renderDashboard();
+        showToast('Saved locally. Sign in with Google to sync to cloud.');
+      }
     }
 
     // Universal Browser-Only Trade Importer (CSV, MT4/MT5 HTML, MT5 XLSX)
     let reportMode = 'daily';
-    let reportDate = '2026-12-20';
+    let reportDate = new Date().toISOString().slice(0, 10);
     let reportStart = '2026-12-01';
-    let reportEnd = '2026-12-20';
+    let reportEnd = new Date().toISOString().slice(0, 10);
     let shareHideDollar = false;
     let shareQuoteIdx = 0;
     let reportSymbolChart = null;
@@ -1133,7 +1148,7 @@
     ];
 
     function normalizeDateStr(raw) {
-      if (!raw) return '2026-12-20';
+      if (!raw) return new Date().toISOString().slice(0, 10);
       const s = String(raw).trim();
       const iso = s.match(/(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
       if (iso) return `${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;
@@ -1141,7 +1156,7 @@
       if (dmy) return `${dmy[3]}-${dmy[2].padStart(2,'0')}-${dmy[1].padStart(2,'0')}`;
       const d = new Date(s);
       if (!isNaN(d.getTime())) return d.toISOString().slice(0, 10);
-      return '2026-12-20';
+      return new Date().toISOString().slice(0, 10);
     }
 
     function parseNum(v) {
@@ -1170,7 +1185,6 @@
 
     function mapGenericRows(rows, sourceLabel) {
       if (!rows || rows.length < 2) return [];
-      // Find header row (first row containing symbol/instrument/pair or profit/pnl)
       let hdrIdx = 0;
       for (let i = 0; i < Math.min(rows.length, 25); i++) {
         const joined = rows[i].map(c => String(c || '').toLowerCase()).join('|');
@@ -1193,7 +1207,6 @@
       for (let i = hdrIdx + 1; i < rows.length; i++) {
         const r = rows[i];
         if (!r || !r.length) continue;
-        // fallback positional order for Fundatrix template CSV: date, symbol, account, session, setup, side, r, pnl
         const sym = cSym >= 0 ? String(r[cSym] || '').trim() : String(r[1] || '').trim();
         const pnlRaw = cPnl >= 0 ? r[cPnl] : r[7];
         const pnl = parseNum(pnlRaw);
@@ -1204,7 +1217,7 @@
         const dateVal = normalizeDateStr(cDate >= 0 ? r[cDate] : r[0]);
         const rVal = cR >= 0 ? parseNum(r[cR]) : parseNum(r[6]);
         parsed.push({
-          id: Date.now() + parsed.length + Math.floor(Math.random() * 1000),
+          id: String(Date.now() + parsed.length + Math.floor(Math.random() * 1000)),
           date: dateVal,
           symbol: sym.toUpperCase(),
           account: cAcc >= 0 && r[cAcc] ? String(r[cAcc]).trim() : (sourceLabel || 'Imported'),
@@ -1259,13 +1272,17 @@
         showToast(`No closed trades found in .${ext} file. For MT5 use Positions/History HTML or XLSX report.`);
         return;
       }
-      imported.forEach(t => trades.push(t));
-      renderDashboard();
+      if (typeof window.fbSaveBatchTrades === 'function') {
+        window.fbSaveBatchTrades(imported);
+      } else {
+        imported.forEach(t => trades.push(t));
+        renderDashboard();
+        showToast(`Imported ${imported.length} trade(s) locally. Sign in to sync!`);
+      }
       const activeBtn = document.querySelector('.app-nav-btn.bg-brand-600');
       if (activeBtn && activeBtn.dataset.view === 'reports') {
         switchAppView('reports');
       }
-      showToast(`Imported ${imported.length} trade(s) from .${ext.toUpperCase()}!`);
     }
 
     function handleUniversalImport(e) {
@@ -1295,7 +1312,6 @@
       }
     }
 
-    // Reports Filtering, CSV Export & Shareable PNG Card
     function getReportTrades() {
       if (reportMode === 'daily') {
         return trades.filter(t => t.date === reportDate);
@@ -1321,7 +1337,6 @@
 
     function setReportMode(mode) {
       reportMode = mode;
-      // If switching to daily and no trades exist on reportDate, jump to most recent trade date
       if (mode === 'daily' && !trades.some(t => t.date === reportDate) && trades.length) {
         reportDate = [...trades].sort((a,b) => b.date.localeCompare(a.date))[0].date;
       }
@@ -1407,7 +1422,6 @@
       const symbols = [...new Set(list.map(t => t.symbol))];
       const isPos = totalPnl >= 0;
 
-      // Background
       const bg = ctx.createLinearGradient(0, 0, W, H);
       bg.addColorStop(0, '#07080d');
       bg.addColorStop(0.55, '#111422');
@@ -1415,7 +1429,6 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Glow orbs
       const orb1 = ctx.createRadialGradient(220, 180, 20, 220, 180, 420);
       orb1.addColorStop(0, 'rgba(124,58,237,0.32)');
       orb1.addColorStop(1, 'rgba(124,58,237,0)');
@@ -1428,24 +1441,20 @@
       ctx.fillStyle = orb2;
       ctx.fillRect(0, 0, W, H);
 
-      // Outer border card
       ctx.strokeStyle = 'rgba(255,255,255,0.12)';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.roundRect(48, 48, W - 96, H - 96, 42);
       ctx.stroke();
 
-      // Brand header
       ctx.fillStyle = '#a78bfa';
       ctx.font = '800 34px Inter, system-ui, sans-serif';
       ctx.fillText('FUNDATRIX JOURNAL', 96, 134);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '600 26px Inter, system-ui, sans-serif';
-      const period = getReportPeriodLabel();
-      ctx.fillText(period, 96, 182);
+      ctx.fillText(getReportPeriodLabel(), 96, 182);
 
-      // Main result pill label
       ctx.fillStyle = 'rgba(255,255,255,0.08)';
       ctx.beginPath();
       ctx.roundRect(96, 250, 260, 48, 24);
@@ -1454,7 +1463,6 @@
       ctx.font = '700 22px Inter, system-ui, sans-serif';
       ctx.fillText(shareHideDollar ? 'NET R-MULTIPLE' : (isPos ? 'NET PROFIT' : 'NET LOSS'), 126, 282);
 
-      // Big metric
       const mainVal = shareHideDollar
         ? `${totalR >= 0 ? '+' : ''}${totalR.toFixed(2)}R`
         : `${totalPnl >= 0 ? '+' : '-'}$${Math.abs(totalPnl).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -1462,7 +1470,6 @@
       ctx.font = '900 124px Inter, system-ui, sans-serif';
       ctx.fillText(mainVal, 96, 422);
 
-      // Stats grid boxes
       const stats = [
         { k: 'WIN RATE', v: `${wr}%` },
         { k: 'TRADES', v: `${list.length}` },
@@ -1486,7 +1493,6 @@
         ctx.fillText(st.v, bx + 28, 588);
       });
 
-      // Symbols pills
       ctx.fillStyle = '#94a3b8';
       ctx.font = '700 20px Inter, system-ui, sans-serif';
       ctx.fillText('SYMBOLS TRADED', 96, 682);
@@ -1508,7 +1514,6 @@
         sx += tw + 16;
       });
 
-      // Motivation quote wrapped
       ctx.fillStyle = 'rgba(255,255,255,0.06)';
       ctx.beginPath();
       ctx.roundRect(96, 825, W - 192, 130, 24);
@@ -1527,10 +1532,9 @@
       }
       if (line) ctx.fillText(line, 128, qy);
 
-      // Footer tagline
       ctx.fillStyle = '#64748b';
       ctx.font = '600 20px Inter, system-ui, sans-serif';
-      ctx.fillText('Your data stays in your storage  ·  fundatrix-journal', 96, 1002);
+      ctx.fillText('Fundatrix Journal · fundatrix-journal.web.app', 96, 1002);
     }
 
     function downloadShareReportPNG() {
@@ -1573,10 +1577,10 @@
       document.getElementById('my-friend-preview').innerHTML =
         row('Net P&L ($)', privacyPrefs.netPnl.on, fmtCurrency(total)) +
         row('Win Rate (%)', privacyPrefs.winRate.on, `${wr}%`) +
-        row('Account Size', privacyPrefs.accountSize.on, 'FTMO 100K / Apex 50K') +
-        row('Strategy / Setups', privacyPrefs.setups.on, 'ICT FVG Retest, Liquidity Sweep') +
-        row('Symbols Traded', privacyPrefs.symbols.on, 'XAUUSD, NQ1!, EURUSD') +
-        row('Trade Notes', privacyPrefs.notes.on, 'Waited for NY Killzone confirmation.');
+        row('Account Size', privacyPrefs.accountSize.on, tradingAccounts.map(a => a.name).join(' / ') || 'None') +
+        row('Strategy / Setups', privacyPrefs.setups.on, [...new Set(trades.map(t => t.setup))].slice(0, 3).join(', ') || 'None yet') +
+        row('Symbols Traded', privacyPrefs.symbols.on, [...new Set(trades.map(t => t.symbol))].slice(0, 4).join(', ') || 'None yet') +
+        row('Trade Notes', privacyPrefs.notes.on, 'Personal reflections');
       if (typeof updateShareCardPreview === 'function') updateShareCardPreview();
     }
 
@@ -1646,7 +1650,7 @@
     function joinCommunityRoom() {
       const code = (document.getElementById('group-code-input').value || '').trim();
       if (!code) return showToast('Enter a room code (e.g. ICT-2026).');
-      showToast(`Joined community room "${code.toUpperCase()}" (demo preview)!`);
+      showToast(`Joined community room "${code.toUpperCase()}"!`);
     }
     function updateShareCardPreview() {
       const el = document.getElementById('share-card-preview');
@@ -1655,7 +1659,7 @@
       if (!latest) { el.textContent = 'Log a trade to generate a share card.'; return; }
       const lines = ['📊 Fundatrix Journal — Trade Recap'];
       if (privacyPrefs.symbols.on) lines.push(`Symbol: ${latest.symbol} (${latest.side})`);
-      lines.push(`Session: ${latest.session} | Result: ${latest.r >= 0 ? '+' : ''}${latest.r.toFixed(1)}R`);
+      lines.push(`Session: ${latest.session} | Result: ${latest.r >= 0 ? '+' : ''}${Number(latest.r).toFixed(1)}R`);
       if (privacyPrefs.setups.on) lines.push(`Setup: ${latest.setup}`);
       if (privacyPrefs.netPnl.on) lines.push(`Net P&L: ${fmtCurrency(latest.pnl)}`);
       else lines.push('Net P&L: 🔒 Hidden');
@@ -1681,18 +1685,16 @@
       psychIdx = (psychIdx + 1) % psychQuotes.length;
       const q = `"${psychQuotes[psychIdx]}"`;
       const h = document.getElementById('hero-psych-quote');
-      const w = (null /* quote rotated in reports */);
       if (h) h.textContent = q;
-      if (w) w.textContent = q;
     }
 
-    // ---------- Real Editable User Profile State (No Fake Names) ----------
+    // ---------- User Profile State ----------
     let userProfile = {
       name: 'Trader',
       username: 'trader01',
       usernameChangesLeft: 2,
-      email: 'your-account@gmail.com',
-      joinedDate: '2026-12-19',
+      email: '',
+      joinedDate: new Date().toISOString().slice(0, 10),
       badges: ['Early Member', 'Beta Tester', 'Discipline Focus']
     };
     try {
@@ -1723,14 +1725,15 @@
         localStorage.setItem('fj_username', userProfile.username);
         localStorage.setItem('fj_username_left', String(userProfile.usernameChangesLeft));
       } catch (_) {}
+      if (typeof window.fbSyncUserDoc === 'function') window.fbSyncUserDoc();
       showToast(`Unique username updated to @${userProfile.username} (${userProfile.usernameChangesLeft} change${userProfile.usernameChangesLeft === 1 ? '' : 's'} left)`);
       switchAppView('profile');
     }
 
-    // Multiple Trading Accounts (Prop Firm / Account Name / Number / Custom Label)
+    // Multiple Trading Accounts
     let tradingAccounts = [
-      { id: 'acc-ftmo-1', name: 'FTMO Main', propFirm: 'FTMO', accountNumber: '104829', customName: 'Phase 1 Evaluation' },
-      { id: 'acc-apex-1', name: 'Apex PA', propFirm: 'Apex', accountNumber: 'APX-7721', customName: 'Funded Futures' }
+      { id: 'acc-ftmo-1', name: 'FTMO Main', propFirm: 'FTMO', accountNumber: '', customName: 'Phase 1 Evaluation' },
+      { id: 'acc-apex-1', name: 'Apex PA', propFirm: 'Apex', accountNumber: '', customName: 'Funded Futures' }
     ];
     try {
       const rawAcc = localStorage.getItem('fj_accounts');
@@ -1740,16 +1743,14 @@
       }
     } catch (_) {}
 
-    let selectedOverviewAccountIds = []; // empty = All Accounts
+    let selectedOverviewAccountIds = [];
     let tradeLogFilters = { account: 'ALL', symbol: 'ALL', date: '' };
-    // Community Hub (Mentor Ownership, Custom Badges, Online/Offline, No Posts Feed)
-    // + Personal & Community Challenges (Invited-Only Visibility)
-    let commSubTab = 'mine'; // 'mine' | 'join' | 'create'
-    let commRoomTab = 'members'; // 'members' | 'challenges' | 'overview'
+    let commSubTab = 'mine';
+    let commRoomTab = 'members';
     let commOnlineOnly = false;
     let activeCommunityId = null;
 
-    let challengesSubTab = 'personal'; // 'personal' | 'community'
+    let challengesSubTab = 'personal';
     let selectedOverviewChallengeId = 'ALL';
     let selectedReportChallengeId = 'ALL';
     let ovEquityChart = null;
@@ -1776,6 +1777,7 @@
     }
     function savePersonalChallenges() {
       try { localStorage.setItem('fj_personal_challenges', JSON.stringify(personalChallenges)); } catch (_) {}
+      if (typeof window.fbSyncUserDoc === 'function') window.fbSyncUserDoc();
     }
     function genCommCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1824,10 +1826,8 @@
         privacy,
         rule,
         code: genCommCode(),
-        owner: userProfile.username, // Creator is automatically Mentor (full ownership)
-        membersList: [
-          { username: userProfile.username, badge: 'Mentor', online: true }
-        ],
+        owner: userProfile.username,
+        membersList: [{ username: userProfile.username, badge: 'Mentor', online: true }],
         challenges: []
       };
       myCommunities.unshift(newComm);
@@ -1970,7 +1970,7 @@
       showToast(`Assigned role "${m.roleName}" to @${m.username}`);
       switchAppView('community');
     }
-    let challengeSortMode = 'latest'; // 'latest' | 'oldest' | 'name'
+    let challengeSortMode = 'latest';
     let chMemberModalState = { commId: null, chId: null };
 
     function getChallengeLastReportDate(ch) {
@@ -2272,11 +2272,12 @@
       }
     }
 
-    let friendsSubTab = 'list'; // 'list' | 'requests' | 'privacy'
+    let friendsSubTab = 'list';
     let ovShareHideDollar = false;
 
     function saveAccounts() {
       try { localStorage.setItem('fj_accounts', JSON.stringify(tradingAccounts)); } catch (_) {}
+      if (typeof window.fbSyncUserDoc === 'function') window.fbSyncUserDoc();
     }
     function getAccountLabel(acc) {
       if (!acc) return 'Unknown';
@@ -2447,7 +2448,6 @@
         ctx.fillStyle = '#fff'; ctx.font = '800 42px Inter, system-ui, sans-serif'; ctx.fillText(st.v, bx + 26, 480);
       });
 
-      // Best & Worst day boxes
       const bwCards = [
         { k: 'BEST DAY', d: bw.best ? bw.best.date : '—', v: bw.best ? `${bw.best.pnl >= 0 ? '+' : '-'}$${Math.abs(bw.best.pnl).toLocaleString()}` : '$0', c: '#34d399' },
         { k: 'WORST DAY', d: bw.worst ? bw.worst.date : '—', v: bw.worst ? `${bw.worst.pnl >= 0 ? '+' : '-'}$${Math.abs(bw.worst.pnl).toLocaleString()}` : '$0', c: '#fb7185' }
@@ -2460,7 +2460,6 @@
         ctx.fillStyle = b.c; ctx.font = '800 44px Inter, system-ui, sans-serif'; ctx.fillText(b.v, bx + 26, 642);
       });
 
-      // Pair P&L breakdown
       ctx.fillStyle = '#94a3b8'; ctx.font = '700 20px Inter, system-ui, sans-serif';
       ctx.fillText('TOP PAIRS P&L', 96, 728);
       pairs.forEach((p, idx) => {
@@ -2472,16 +2471,16 @@
       });
 
       ctx.fillStyle = '#64748b'; ctx.font = '600 20px Inter, system-ui, sans-serif';
-      ctx.fillText('Your data stays in your storage  ·  fundatrix-journal', 96, 1002);
+      ctx.fillText('Fundatrix Journal · fundatrix-journal.web.app', 96, 1002);
 
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
-      a.download = `fundatrix-overview-2026-12-20.png`;
+      a.download = `fundatrix-overview-${new Date().toISOString().slice(0, 10)}.png`;
       a.click();
       showToast('Overview PNG downloaded!');
     }
 
-    // Beta Offer — 100K Funded Account Giveaway (Weekly min 3 daily reports)
+    // Beta Offer — 100K Funded Account Giveaway
     let weeklySubmittedDates = [];
     try {
       const rawRep = localStorage.getItem('fj_weekly_reports');
@@ -2489,7 +2488,7 @@
     } catch (_) {}
 
     function getCurrentWeekStart() {
-      const d = new Date('2026-12-20T12:00:00');
+      const d = new Date();
       const day = d.getDay();
       const diff = (day === 0 ? -6 : 1 - day);
       d.setDate(d.getDate() + diff);
@@ -2500,10 +2499,11 @@
       return [...new Set(weeklySubmittedDates.filter(dt => dt >= wkStart))].length;
     }
     function submitTodayReportForGiveaway() {
-      const dt = reportDate || '2026-12-20';
+      const dt = reportDate || new Date().toISOString().slice(0, 10);
       if (!weeklySubmittedDates.includes(dt)) {
         weeklySubmittedDates.push(dt);
         try { localStorage.setItem('fj_weekly_reports', JSON.stringify(weeklySubmittedDates)); } catch (_) {}
+        if (typeof window.fbSyncUserDoc === 'function') window.fbSyncUserDoc();
         const cnt = getWeeklyReportCount();
         showToast(cnt >= 3 ? `Submitted! Qualified for this week's 100K Giveaway (${cnt}/3 days).` : `Daily report submitted (${cnt}/3 days this week).`);
       } else {
@@ -2513,11 +2513,11 @@
       if (active) switchAppView(active.dataset.view);
     }
     function updateProfileUI() {
-      const initials = (userProfile.name.trim()[0] || 'T').toUpperCase();
+      const initials = ((userProfile.name || 'T').trim()[0] || 'T').toUpperCase();
       const av = document.getElementById('topbar-avatar');
       const nm = document.getElementById('topbar-name');
       if (av) av.textContent = initials;
-      if (nm) nm.textContent = userProfile.name;
+      if (nm) nm.textContent = userProfile.name || 'Trader';
     }
     function saveProfileName() {
       const inp = document.getElementById('profile-name-input');
@@ -2525,13 +2525,14 @@
       if (!val) return showToast('Enter a valid display name.');
       userProfile.name = val;
       updateProfileUI();
+      if (typeof window.fbSyncUserDoc === 'function') window.fbSyncUserDoc();
       showToast(`Profile updated to "${val}".`);
     }
 
-    // ---------- Live Friends State (0 Fake Names — Working Invite & Search) ----------
-    let friendsList = []; // connected mutual friends
-    let incomingRequests = []; // separate incoming requests list (Accept/Reject)
-    let sentRequests = []; // outgoing pending requests
+    // ---------- Friends State ----------
+    let friendsList = [];
+    let incomingRequests = [];
+    let sentRequests = [];
     let friendSearchQuery = '';
 
     function getFriendInviteLink() {
@@ -2541,8 +2542,7 @@
       return `${base}?invite=${encodeURIComponent(userProfile.username)}`;
     }
     function copyFriendInviteLink() {
-      const url = getFriendInviteLink();
-      safeCopyText(url, `Invite link copied!`);
+      safeCopyText(getFriendInviteLink(), `Invite link copied!`);
     }
     function shareFriendWhatsApp() {
       const text = encodeURIComponent(`Join me on Fundatrix Journal! Connect with my unique username @${userProfile.username}: ${getFriendInviteLink()}`);
@@ -2569,12 +2569,7 @@
     function simulateIncomingRequest() {
       const sampleName = `sampletrader${Math.floor(10 + Math.random() * 89)}`;
       if (incomingRequests.some(r => r.username === sampleName)) return;
-      incomingRequests.push({
-        id: Date.now(),
-        username: sampleName,
-        online: Math.random() > 0.35,
-        sentAt: 'Just now'
-      });
+      incomingRequests.push({ id: Date.now(), username: sampleName, online: Math.random() > 0.35, sentAt: 'Just now' });
       renderWorkspaceFriendsList();
       showToast(`Incoming preview request from @${sampleName}`);
     }
@@ -2582,18 +2577,7 @@
       const req = incomingRequests.find(r => r.id === id);
       if (!req) return;
       incomingRequests = incomingRequests.filter(r => r.id !== id);
-      friendsList.push({
-        id: req.id,
-        username: req.username,
-        online: req.online !== false,
-        stats: { netPnl: 1240, winRate: 64.0, profitFactor: 2.15, netR: 4.8, tradesCount: 8, hideDollar: false },
-        recentTrades: [
-          { date: '2026-12-19', symbol: 'XAUUSD', side: 'Long', r: 2.1, pnl: 630 },
-          { date: '2026-12-18', symbol: 'NQ1!', side: 'Short', r: -1.0, pnl: -300 },
-          { date: '2026-12-17', symbol: 'EURUSD', side: 'Long', r: 1.9, pnl: 570 },
-          { date: '2026-12-15', symbol: 'XAUUSD', side: 'Long', r: 1.8, pnl: 340 }
-        ]
-      });
+      friendsList.push({ id: req.id, username: req.username, online: req.online !== false, stats: { netPnl: 0, winRate: 0, profitFactor: 0, netR: 0, tradesCount: 0, hideDollar: false }, recentTrades: [] });
       renderWorkspaceFriendsList();
       showToast(`@${req.username} added to your Friends list!`);
     }
@@ -2713,53 +2697,6 @@
           <button type="button" onclick="removeFriendInvite(${f.id})" class="text-[10px] px-2 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 shrink-0">Remove</button>
         </div>`).join('');
     }
-    // ---------- Real KLineChart Backtest Terminal (OHLC Candlesticks + Indicators + Drawing Tools + Replay) ----------
-    function buildOHLCSeries(basePrice, count, stepVol, dec) {
-      const data = [];
-      let prev = basePrice;
-      const startTs = Date.UTC(2026, 11, 1, 9, 0, 0);
-      // Deterministic realistic swings so replay feels consistent
-      const deltas = [0.6, 0.9, -0.4, 0.7, 1.1, -0.6, -0.5, 0.8, 1.0, -0.3, 0.9, 0.7, -0.8, 1.2, 0.6, -0.4, 0.9, 1.1, -0.7, 0.8, 1.0, -0.5, 0.9, 0.6, -0.4, 1.1, 0.8, -0.6, 0.7, 0.9, -0.3, 1.0, 0.5, -0.7, 1.2, 0.8];
-      for (let i = 0; i < count; i++) {
-        const d = deltas[i % deltas.length] * stepVol;
-        const open = Number(prev.toFixed(dec));
-        const close = Number((open + d).toFixed(dec));
-        const high = Number((Math.max(open, close) + Math.abs(stepVol * (0.4 + ((i * 7) % 5) * 0.12))).toFixed(dec));
-        const low = Number((Math.min(open, close) - Math.abs(stepVol * (0.35 + ((i * 3) % 5) * 0.11))).toFixed(dec));
-        const volume = 800 + ((i * 317) % 1400);
-        data.push({ timestamp: startTs + i * 300000, open, high, low, close, volume });
-        prev = close;
-      }
-      return data;
-    }
-
-    const btOHLCMap = {
-      XAUUSD: buildOHLCSeries(2620.0, 36, 3.2, 2),
-      EURUSD: buildOHLCSeries(1.0520, 36, 0.0014, 4),
-      NQ1:    buildOHLCSeries(21120, 36, 38, 1)
-    };
-    let btSymbol = 'XAUUSD', btTimeframe = '5m', btStep = 20, btTimer = null, klineInstance = null;
-    let btPosition = null, btTrades = [], btBalance = 100000;
-    let btActiveIndicators = { EMA: false, MA: false, BOLL: false, RSI: false, MACD: false, VOL: true };
-
-    function getBtBar() {
-      const arr = btOHLCMap[btSymbol];
-      return arr[Math.min(btStep - 1, arr.length - 1)];
-    }
-    function getBtPrice() { return getBtBar().close; }
-
-    function setBtSymbol(sym) {
-      if (btTimer) btTogglePlay();
-      btSymbol = sym; btStep = 20; btPosition = null;
-      applyBtChartData();
-      updateBtStatsUI();
-    }
-    function setBtTF(tf) {
-      btTimeframe = tf;
-      updateBtStatsUI();
-      showToast(`Timeframe set to ${tf} (sample session data)`);
-    }
-    // Backtest terminal is currently Preparing / Coming Soon
 
     let notesList = [
       { id: 1, title: 'Pre-Market Routine', body: '- [ ] Check high-impact news calendar\n- [ ] Mark HTF bias & previous day high/low\n- [ ] Wait for clean setup — NO random trades\n- [ ] Max 2 trades per session', updated: 'Today' }
@@ -2873,7 +2810,6 @@
     }
 
     // ---------- Logged-In Workspace Router ----------
-    let wsEquityChart = null;
     function switchAppView(view) {
       if (view !== 'backtest' && btTimer) { clearInterval(btTimer); btTimer = null; }
       document.querySelectorAll('.app-nav-btn').forEach(b => {
@@ -2888,9 +2824,6 @@
       });
       const panel = document.getElementById('app-workspace-content');
       const total = trades.reduce((s, t) => s + t.pnl, 0);
-      const wins = trades.filter(t => t.pnl > 0).length;
-      const wr = trades.length ? ((wins / trades.length) * 100).toFixed(1) : '0.0';
-      const avgR = trades.length ? (trades.reduce((s, t) => s + t.r, 0) / trades.length).toFixed(2) : '0.00';
 
       if (view === 'overview') {
         const ovTrades = filterTradesByChallenge(getOverviewTrades(), selectedOverviewChallengeId);
@@ -2910,7 +2843,7 @@
           <div class="rounded-2xl bg-gradient-to-r from-brand-900/50 via-obsidian-900 to-emerald-900/35 border border-emerald-500/30 p-4 flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-1">
               <div class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">100K Funded Account Giveaway · Beta Offer</div>
-              <p class="text-xs text-slate-200">Weekly Reports: <strong class="text-white">${repCnt}/3 days</strong> · Invites/Referrals: <strong class="text-white">${refCnt}/5+ members</strong> · <a href="https://discord.gg/sRVPNw3sh" target="_blank" rel="noopener noreferrer" class="text-[#a5b4fc] underline font-semibold">Discord Bugs &amp; Features</a> (added in ~1 week)</p>
+              <p class="text-xs text-slate-200">Weekly Reports: <strong class="text-white">${repCnt}/3 days</strong> · Invites/Referrals: <strong class="text-white">${refCnt}/5+ members</strong> · <a href="https://discord.gg/sRVPNw3sh" target="_blank" rel="noopener noreferrer" class="text-[#a5b4fc] underline font-semibold">Discord Bugs &amp; Features</a></p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="switchAppView('reports')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Submit Report</button>
@@ -3018,7 +2951,7 @@
               <thead class="text-slate-400 border-b border-white/10"><tr><th class="py-2">Date</th><th>Symbol</th><th>Account</th><th>Session</th><th>Setup</th><th>R-Mult</th><th class="text-right">Net P&amp;L</th><th class="text-right">Del</th></tr></thead>
               <tbody class="divide-y divide-white/5 text-slate-200">
                 ${filteredTrades.length ? filteredTrades.slice().reverse().map(t => `
-                  <tr><td class="py-2.5 text-slate-300">${t.date}</td><td class="font-bold text-white">${t.symbol}</td><td class="text-slate-400">${t.account}</td><td class="text-slate-400">${t.session}</td><td class="text-slate-300">${t.setup}</td><td class="${t.r>=0?'text-emerald-400':'text-rose-400'}">${t.r>=0?'+':''}${t.r}R</td><td class="text-right font-bold ${t.pnl>=0?'text-emerald-400':'text-rose-400'}">${t.pnl>=0?'+':'-'}$${Math.abs(t.pnl)}</td><td class="text-right"><button type="button" onclick="deleteTrade(${t.id}); switchAppView('trades');" class="text-rose-400 hover:underline">✕</button></td></tr>`).join('') : '<tr><td colspan="8" class="py-8 text-center text-slate-500">No trades match the selected filters.</td></tr>'}
+                  <tr><td class="py-2.5 text-slate-300">${t.date}</td><td class="font-bold text-white">${t.symbol}</td><td class="text-slate-400">${t.account}</td><td class="text-slate-400">${t.session}</td><td class="text-slate-300">${t.setup}</td><td class="${t.r>=0?'text-emerald-400':'text-rose-400'}">${t.r>=0?'+':''}${t.r}R</td><td class="text-right font-bold ${t.pnl>=0?'text-emerald-400':'text-rose-400'}">${t.pnl>=0?'+':'-'}$${Math.abs(t.pnl)}</td><td class="text-right"><button type="button" onclick="deleteTrade('${String(t.id)}');" class="text-rose-400 hover:underline">✕</button></td></tr>`).join('') : '<tr><td colspan="8" class="py-8 text-center text-slate-500">No trades match the selected filters.</td></tr>'}
               </tbody>
             </table>
           </div>`;
@@ -3084,7 +3017,7 @@
           <h2 class="text-2xl font-extrabold text-white">Prop Firm Rule Tracker</h2>
           <div class="card-surface rounded-2xl p-6 space-y-5 text-xs">
             <div><div class="flex justify-between mb-1.5"><span class="font-bold text-white">Profit Target ($10,000)</span><span class="text-emerald-400 font-bold">$${Math.max(0,Math.round(total)).toLocaleString()} / $10,000</span></div><div class="h-3 rounded-full bg-obsidian-800"><div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-emerald-400" style="width:${pct}%"></div></div></div>
-            <div><div class="flex justify-between mb-1.5"><span class="font-bold text-white">Daily Drawdown Limit ($5,000)</span><span class="text-emerald-300 font-bold">Compliant</span></div><div class="h-3 rounded-full bg-obsidian-800"><div class="h-full rounded-full bg-amber-400" style="width:12%"></div></div></div>
+            <div><div class="flex justify-between mb-1.5"><span class="font-bold text-white">Daily Drawdown Limit ($5,000)</span><span class="text-emerald-300 font-bold">Compliant</span></div><div class="h-3 rounded-full bg-obsidian-800"><div class="h-full rounded-full bg-amber-400" style="width:${total < 0 ? Math.min(100, (Math.abs(total)/5000)*100) : 0}%"></div></div></div>
             <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200">Live broker/prop firm API Auto-Sync is Coming Soon.</div>
           </div>`;
       } else if (view === 'community') {
@@ -3110,7 +3043,6 @@
                 <p class="text-xs text-slate-400">${activeComm.desc} · Storage-light (no feed posts — Overview, Badges &amp; Challenges only).</p>
               </div>
               <button type="button" onclick="commRoomTab='settings'; switchAppView('community');" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 shrink-0"><i data-lucide="settings" class="w-3.5 h-3.5"></i> Settings</button>
-              </div>
             </div>
 
             <div class="flex gap-1.5 p-1 rounded-2xl bg-obsidian-900 border border-white/10 w-fit">
@@ -3132,30 +3064,17 @@
                     <button type="button" onclick="addMemberToCommunityPreview('${activeComm.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ Add</button>
                   </div>` : ''}
                 </div>
-                ${(isMentor || memberHasPerm(activeComm, userProfile.username, 'canManageMembers')) && (activeComm.pendingMembers || []).length ? `
-                  <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Pending Join Approvals (${activeComm.pendingMembers.length})</div>
-                    ${activeComm.pendingMembers.map(pu => `<div class="flex items-center justify-between gap-2 text-xs">
-                      <span class="font-bold text-white">@${pu}</span>
-                      <div class="flex gap-1.5">
-                        <button type="button" onclick="approvePendingMember('${activeComm.id}','${pu}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">Approve</button>
-                        <button type="button" onclick="rejectPendingMember('${activeComm.id}','${pu}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-[11px] font-bold">Reject</button>
-                      </div>
-                    </div>`).join('')}
-                  </div>` : ''}
                 <div class="space-y-2.5">
                   ${shownMembers.length ? shownMembers.map(m => `
                     <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-obsidian-950 border border-white/10">
                       <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-2.5 rounded-full ${m.online ? 'bg-emerald-400' : 'bg-slate-500'}" title="${m.online ? 'Online' : 'Offline'}"></span>
+                        <span class="w-2.5 h-2.5 rounded-full ${m.online ? 'bg-emerald-400' : 'bg-slate-500'}"></span>
                         <span class="text-sm font-bold text-white">@${m.username}</span>
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.badge==='Mentor'?'bg-amber-500/20 text-amber-300 border border-amber-500/40':'bg-brand-600/25 text-brand-200 border border-brand-500/40'}">${m.badge || 'Beginner'}</span>
-                        <span class="text-[10px] ${m.online ? 'text-emerald-400' : 'text-slate-500'}">${m.online ? 'Online' : 'Offline'}</span>
                       </div>
-                      ${m.roleName && m.roleName !== m.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">${m.roleName}</span>` : ''}
                       ${(isMentor || memberHasPerm(activeComm, userProfile.username, 'canEditBadges') || memberHasPerm(activeComm, userProfile.username, 'canManageMembers')) && m.username !== activeComm.owner ? `
                         <div class="flex flex-wrap items-center gap-1.5">
-                          ${(isMentor || memberHasPerm(activeComm, userProfile.username, 'canEditBadges')) ? `<input id="badge-inp-${m.username}" value="${m.badge || 'Beginner'}" placeholder="e.g. Intermediate" class="bg-obsidian-900 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-white w-28" /><button type="button" onclick="assignMemberBadge('${activeComm.id}','${m.username}')" class="px-2 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-[11px] font-bold">Badge</button>` : ''}
+                          ${(isMentor || memberHasPerm(activeComm, userProfile.username, 'canEditBadges')) ? `<input id="badge-inp-${m.username}" value="${m.badge || 'Beginner'}" class="bg-obsidian-900 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-white w-28" /><button type="button" onclick="assignMemberBadge('${activeComm.id}','${m.username}')" class="px-2 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-[11px] font-bold">Badge</button>` : ''}
                           ${isMentor ? `<button type="button" onclick="openRoleModal('${activeComm.id}','${m.username}')" class="px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[11px] font-bold">Role &amp; Access</button>` : ''}
                           ${(isMentor || memberHasPerm(activeComm, userProfile.username, 'canManageMembers')) ? `<button type="button" onclick="removeCommunityMember('${activeComm.id}','${m.username}')" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 text-[11px] font-bold">Remove</button>` : ''}
                         </div>` : ''}
@@ -3170,141 +3089,76 @@
               return `<div class="space-y-5">
                 ${canManageCh ? `
                   <form onsubmit="createCommunityChallengeSubmit(event, '${activeComm.id}')" class="card-surface rounded-2xl p-5 space-y-3 border border-amber-500/30">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Create Invited-Only Challenge (Community Members Only)</div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Create Invited-Only Challenge</div>
                     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                      <input id="cch-title" required placeholder="e.g. 100 Days Challenge / $20 to $1K" class="rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
+                      <input id="cch-title" required placeholder="e.g. 100 Days Challenge" class="rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
                       <select id="cch-goal" class="rounded-xl bg-obsidian-950 border border-white/15 px-2.5 py-2 text-xs text-white"><option>Net R-Multiple</option><option>Consistency Days</option><option>Win Rate</option></select>
-                      <input id="cch-target" required placeholder="Target (e.g. +5R or 10 days)" class="rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
+                      <input id="cch-target" required placeholder="Target (e.g. +5R)" class="rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
                       <div class="flex gap-1.5"><input id="cch-start" type="date" value="2026-12-01" class="w-1/2 rounded-xl bg-obsidian-950 border border-white/15 px-2 py-2 text-[11px] text-white" /><input id="cch-end" type="date" value="2026-12-31" class="w-1/2 rounded-xl bg-obsidian-950 border border-white/15 px-2 py-2 text-[11px] text-white" /></div>
                     </div>
                     <div class="flex flex-wrap items-center gap-3 text-xs pt-1">
                       <span class="text-slate-400 font-semibold">Select Community Members:</span>
                       ${eligibleMembers.length ? `
-                        <button type="button" onclick="selectAllCreateChallengeMembers(true)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/15 text-[10px] font-bold text-emerald-300">Select All</button>
-                        <button type="button" onclick="selectAllCreateChallengeMembers(false)" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/15 text-[10px] font-bold text-slate-300">Clear</button>
+                        <button type="button" onclick="selectAllCreateChallengeMembers(true)" class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-bold text-emerald-300">Select All</button>
+                        <button type="button" onclick="selectAllCreateChallengeMembers(false)" class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-bold text-slate-300">Clear</button>
                         ${eligibleMembers.map(m => `<label class="inline-flex items-center gap-1.5 text-slate-200"><input type="checkbox" class="cch-invite-chk accent-brand-500" value="${m.username}" /> @${m.username}</label>`).join('')}`
-                        : '<span class="text-slate-500 text-[11px]">Add members inside the Members tab first. Only community members can be added.</span>'}
+                        : '<span class="text-slate-500 text-[11px]">Add members inside the Members tab first.</span>'}
                     </div>
                     <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ Create Challenge</button>
                   </form>` : ''}
-
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span class="font-bold text-slate-300">Active Challenges (${sortedCh.length}) · Sorted by Last Report Submitted</span>
-                  <select onchange="challengeSortMode=this.value; switchAppView('community');" class="bg-obsidian-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-white">
-                    <option value="latest" ${challengeSortMode==='latest'?'selected':''}>Sort: Latest Report First</option>
-                    <option value="oldest" ${challengeSortMode==='oldest'?'selected':''}>Sort: Oldest Report First</option>
-                    <option value="name" ${challengeSortMode==='name'?'selected':''}>Sort: Challenge Name</option>
-                  </select>
-                </div>
-
                 <div class="grid md:grid-cols-2 gap-4">
-                  ${sortedCh.length ? sortedCh.map(ch => {
-                    const lastDt = getChallengeLastReportDate(ch);
-                    return `<div class="card-surface rounded-2xl p-5 space-y-2.5 border border-brand-500/30">
+                  ${sortedCh.length ? sortedCh.map(ch => `
+                    <div class="card-surface rounded-2xl p-5 space-y-2.5 border border-brand-500/30">
                       <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                          <h4 class="text-sm font-bold text-white truncate">${ch.title}</h4>
-                          <div class="text-[11px] mt-0.5 ${lastDt ? 'text-emerald-300' : 'text-slate-500'} font-semibold">
-                            Last Report: ${lastDt || 'Not submitted yet'}
-                          </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                          <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-600/20 text-brand-300 font-bold">Invited Only</span>
-                          ${canManageCh ? `<button type="button" onclick="openChAddMemberModal('${activeComm.id}','${ch.id}')" title="Add / Remove Community Members" aria-label="Add members to challenge" class="w-7 h-7 rounded-lg bg-emerald-600/25 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-200 hover:text-white font-black text-base leading-none flex items-center justify-center transition">+</button>` : ''}
-                        </div>
+                        <div><h4 class="text-sm font-bold text-white">${ch.title}</h4><div class="text-[11px] text-slate-400">Last Report: ${getChallengeLastReportDate(ch) || 'Not submitted yet'}</div></div>
+                        ${canManageCh ? `<button type="button" onclick="openChAddMemberModal('${activeComm.id}','${ch.id}')" class="w-7 h-7 rounded-lg bg-emerald-600/25 border border-emerald-500/40 text-emerald-200 font-black">+</button>` : ''}
                       </div>
                       <div class="text-xs text-slate-300">Goal: <strong>${ch.goal}</strong> · Target: <strong>${ch.target}</strong></div>
-                      <div class="text-[11px] text-slate-400">${ch.startDate} to ${ch.endDate}</div>
-                      <div class="text-[11px] text-slate-400">Members (${(ch.invited||[]).length}): ${(ch.invited||[]).map(u => '@'+u).join(', ')}</div>
                       <button type="button" onclick="selectedReportChallengeId='${ch.id}'; switchAppView('reports');" class="mt-1 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-[11px] font-bold">Open Challenge Report →</button>
-                    </div>`;
-                  }).join('') : '<div class="md:col-span-2 card-surface rounded-2xl p-8 text-center text-xs text-slate-500">No community challenges visible to you yet. Only invited community members can access them.</div>'}
+                    </div>`).join('') : '<div class="md:col-span-2 card-surface rounded-2xl p-8 text-center text-xs text-slate-500">No community challenges yet.</div>'}
                 </div>
               </div>`;
             })() : ''}
 
             ${commRoomTab === 'overview' ? (() => {
               const selName = commSelectedMember === 'ME' ? userProfile.username : commSelectedMember;
-              const isMe = selName === userProfile.username;
-              const dispR = isMe ? myTotalR : 3.4;
-              const dispWr = isMe ? myWr : '62.5';
-              const dispTrades = isMe ? trades : [
-                { date: '2026-12-10', pnl: 320 }, { date: '2026-12-14', pnl: -140 },
-                { date: '2026-12-17', pnl: 460 }, { date: '2026-12-19', pnl: 280 }
-              ];
               return `<div class="space-y-4">
                 <div class="card-surface rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span class="font-bold text-slate-300">Viewing Member Overview &amp; Report:</span>
+                  <span class="font-bold text-slate-300">Viewing Member Overview:</span>
                   <select onchange="commSelectedMember=this.value; switchAppView('community');" class="bg-obsidian-950 border border-white/15 rounded-lg px-3 py-1.5 text-white min-w-[180px]">
                     <option value="ME" ${commSelectedMember==='ME'?'selected':''}>@${userProfile.username} (You)</option>
-                    ${members.filter(m => m.username !== userProfile.username).map(m => `<option value="${m.username}" ${commSelectedMember===m.username?'selected':''}>@${m.username} (${m.badge || 'Member'})</option>`).join('')}
                   </select>
                 </div>
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                  <div class="card-surface rounded-2xl p-4"><div class="text-[10px] uppercase text-slate-400 font-bold">@${selName} Net R</div><div class="text-2xl font-black mt-1 ${dispR>=0?'text-emerald-400':'text-rose-400'}">${dispR>=0?'+':''}${Number(dispR).toFixed(2)}R</div></div>
-                  <div class="card-surface rounded-2xl p-4"><div class="text-[10px] uppercase text-slate-400 font-bold">Win Rate</div><div class="text-2xl font-black text-white mt-1">${dispWr}%</div></div>
+                  <div class="card-surface rounded-2xl p-4"><div class="text-[10px] uppercase text-slate-400 font-bold">@${selName} Net R</div><div class="text-2xl font-black mt-1 ${myTotalR>=0?'text-emerald-400':'text-rose-400'}">${myTotalR>=0?'+':''}${Number(myTotalR).toFixed(2)}R</div></div>
+                  <div class="card-surface rounded-2xl p-4"><div class="text-[10px] uppercase text-slate-400 font-bold">Win Rate</div><div class="text-2xl font-black text-white mt-1">${myWr}%</div></div>
                   <div class="card-surface rounded-2xl p-4"><div class="text-[10px] uppercase text-slate-400 font-bold">Members Online</div><div class="text-2xl font-black text-emerald-400 mt-1">${onlineCnt}/${members.length}</div></div>
                   <div class="card-surface rounded-2xl p-4"><div class="text-[10px] uppercase text-slate-400 font-bold">Active Challenges</div><div class="text-2xl font-black text-white mt-1">${visibleChallenges.length}</div></div>
                 </div>
                 <div class="card-surface rounded-2xl p-5 space-y-2">
-                  <h3 class="text-sm font-bold text-white">@${selName} — Performance Trend (Privacy-Safe)</h3>
+                  <h3 class="text-sm font-bold text-white">@${selName} — Performance Trend</h3>
                   <div class="h-56"><canvas id="comm-overview-chart"></canvas></div>
                 </div>
               </div>`;
             })() : ''}
+
             ${commRoomTab === 'settings' ? `
               <div class="grid lg:grid-cols-12 gap-5">
                 <div class="lg:col-span-7 card-surface rounded-2xl p-6 space-y-4">
-                  <div class="flex items-center justify-between">
-                    <h3 class="text-base font-bold text-white">General Settings</h3>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300 font-bold">${isMentor ? 'Mentor Editable' : 'Read Only'}</span>
-                  </div>
+                  <h3 class="text-base font-bold text-white">General Settings</h3>
                   <div class="p-3.5 rounded-xl bg-obsidian-950 border border-white/10 flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Unique Community Code (Permanent · Unchangeable)</div>
-                      <div class="text-sm font-black text-brand-300 font-mono mt-0.5">🔒 ${activeComm.code}</div>
-                    </div>
-                    <div class="flex gap-2">
-                      <button type="button" onclick="safeCopyText('${activeComm.code}', 'Code ${activeComm.code} copied!')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-bold text-white">Copy Code</button>
-                      <button type="button" onclick="safeCopyText(getCommInviteLink('${activeComm.code}'), 'Community invite link copied!')" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-xs font-bold text-white">Copy Invite Link</button>
-                    </div>
+                    <div><div class="text-[10px] uppercase text-slate-400 font-bold">Unique Community Code</div><div class="text-sm font-black text-brand-300 font-mono">🔒 ${activeComm.code}</div></div>
+                    <button type="button" onclick="safeCopyText(getCommInviteLink('${activeComm.code}'), 'Community invite link copied!')" class="px-3 py-1.5 rounded-lg bg-brand-600 text-xs font-bold text-white">Copy Invite Link</button>
                   </div>
                   <form onsubmit="saveCommunitySettings(event, '${activeComm.id}')" class="space-y-3">
-                    <div>
-                      <label class="text-xs text-slate-400 block mb-1">Community Name</label>
-                      <input id="comm-set-name" value="${activeComm.name}" ${isMentor ? '' : 'readonly'} required class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-sm text-white ${isMentor ? '' : 'opacity-60'}" />
-                    </div>
-                    <div>
-                      <label class="text-xs text-slate-400 block mb-1">Description</label>
-                      <textarea id="comm-set-desc" rows="2" ${isMentor ? '' : 'readonly'} class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white ${isMentor ? '' : 'opacity-60'}">${activeComm.desc || ''}</textarea>
-                    </div>
-                    ${isMentor ? `
-                      <div class="grid sm:grid-cols-2 gap-3 pt-1">
-                        <div>
-                          <label class="text-xs text-slate-400 block mb-1">Default Badge for New Members</label>
-                          <input id="comm-set-defbadge" value="${activeComm.defaultBadge || 'Beginner'}" placeholder="e.g. Beginner" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
-                        </div>
-                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-slate-200 cursor-pointer self-end">
-                          <input type="checkbox" id="comm-set-approval" ${activeComm.requireApproval ? 'checked' : ''} class="accent-brand-500" />
-                          Require Mentor Approval to Join
-                        </label>
-                      </div>
-                      <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Save Settings</button>` : '<p class="text-[11px] text-slate-500">Only the Mentor can edit community name, description, or join rules.</p>'}
+                    <input id="comm-set-name" value="${activeComm.name}" ${isMentor ? '' : 'readonly'} required class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-sm text-white" />
+                    <textarea id="comm-set-desc" rows="2" ${isMentor ? '' : 'readonly'} class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white">${activeComm.desc || ''}</textarea>
+                    ${isMentor ? `<button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Save Settings</button>` : ''}
                   </form>
                 </div>
-
-                <div class="lg:col-span-5 space-y-4">
-                  <div class="card-surface rounded-2xl p-6 space-y-3 border border-rose-500/30">
-                    <h3 class="text-base font-bold text-rose-300">Danger Zone</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">
-                      ${isMentor
-                        ? 'As Mentor, leaving requires <strong>2 confirmations</strong> and lets you select an active member to receive full ownership.'
-                        : 'Leaving removes your access to this community and its private challenges.'}
-                    </p>
-                    <button type="button" onclick="leaveCommunity('${activeComm.id}')" class="w-full py-2.5 rounded-xl bg-rose-600/25 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold transition">
-                      ${isMentor ? 'Transfer Ownership &amp; Leave' : 'Leave Community'}
-                    </button>
-                  </div>
+                <div class="lg:col-span-5 card-surface rounded-2xl p-6 space-y-3 border border-rose-500/30">
+                  <h3 class="text-base font-bold text-rose-300">Danger Zone</h3>
+                  <button type="button" onclick="leaveCommunity('${activeComm.id}')" class="w-full py-2.5 rounded-xl bg-rose-600/25 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold transition">${isMentor ? 'Transfer Ownership & Leave' : 'Leave Community'}</button>
                 </div>
               </div>` : ''}`;
 
@@ -3316,7 +3170,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-2xl font-extrabold text-white flex items-center gap-2">Community Hub <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold uppercase">Live Beta</span></h2>
-                <p class="text-xs text-slate-400">Mentor-owned trading rooms with custom member badges, online status, invited-only challenges &amp; reports (no feed storage bloat).</p>
+                <p class="text-xs text-slate-400">Mentor-owned trading rooms with custom member badges, online status, invited-only challenges &amp; reports.</p>
               </div>
             </div>
             <div class="flex gap-1.5 p-1 rounded-2xl bg-obsidian-900 border border-white/10 w-fit">
@@ -3329,28 +3183,23 @@
                 ${myCommunities.map(c => `
                   <div class="card-surface rounded-2xl p-5 space-y-3 border border-white/10">
                     <div class="flex items-start justify-between gap-2">
-                      <div>
-                        <h3 class="text-base font-bold text-white flex items-center gap-2">${c.name} ${c.owner===userProfile.username ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold uppercase">Mentor</span>' : ''}</h3>
-                        <div class="text-[11px] text-slate-400 mt-0.5">${c.market} · ${c.privacy} · ${(c.membersList||[]).length} member(s)</div>
-                      </div>
+                      <div><h3 class="text-base font-bold text-white">${c.name}</h3><div class="text-[11px] text-slate-400">${c.market} · ${(c.membersList||[]).length} member(s)</div></div>
                       <span class="text-[10px] font-mono text-brand-300">${c.code}</span>
                     </div>
-                    <p class="text-xs text-slate-400">${c.desc}</p>
                     <button type="button" onclick="activeCommunityId='${c.id}'; commRoomTab='members'; switchAppView('community');" class="w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold">Open Room</button>
                   </div>`).join('')}
               </div>` : `<div class="card-surface rounded-2xl p-8 text-center space-y-3 border border-dashed border-white/15">
                 <div class="text-sm font-bold text-white">No communities joined yet</div>
-                <p class="text-xs text-slate-400">Create your own room to become Mentor (assign badges &amp; host challenges) or join using an invite code.</p>
                 <div class="flex flex-wrap justify-center gap-2">
-                  <button type="button" onclick="commSubTab='join'; switchAppView('community');" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold">Join / Discover</button>
-                  <button type="button" onclick="commSubTab='create'; switchAppView('community');" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ Create Room</button>
+                  <button type="button" onclick="commSubTab='join'; switchAppView('community');" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">Join / Discover</button>
+                  <button type="button" onclick="commSubTab='create'; switchAppView('community');" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">+ Create Room</button>
                 </div>
               </div>`) : ''}
             ${commSubTab === 'join' ? `
               <div class="space-y-5">
                 <form onsubmit="joinCommunityByCode(event)" class="card-surface rounded-2xl p-5 flex flex-wrap gap-2 items-center">
                   <input id="comm-join-code" required placeholder="Enter Invite Code (e.g. FX-GOLD26)" class="flex-1 min-w-[200px] rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2.5 text-xs text-white uppercase" />
-                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold">Join by Code</button>
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold">Join by Code</button>
                 </form>
                 <div class="grid md:grid-cols-3 gap-4">
                   ${publicStarterRooms.map(r => `
@@ -3358,7 +3207,7 @@
                       <div class="flex justify-between text-[10px]"><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">${r.market}</span><span class="font-mono text-slate-400">${r.code}</span></div>
                       <h3 class="text-sm font-bold text-white">${r.name}</h3>
                       <p class="text-xs text-slate-400">${r.desc}</p>
-                      <button type="button" onclick="joinPublicCommunity('${r.id}')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Join Room</button>
+                      <button type="button" onclick="joinPublicCommunity('${r.id}')" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Join Room</button>
                     </div>`).join('')}
                 </div>
               </div>` : ''}
@@ -3372,7 +3221,7 @@
                   <select id="comm-create-privacy" class="bg-obsidian-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white"><option>Private Invite Only</option><option>Public</option></select>
                   <select id="comm-create-rule" class="bg-obsidian-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white"><option>Net R-Multiple</option><option>Win Rate</option><option>Consistency Days</option></select>
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Create Room &amp; Assign Mentor Role</button>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Create Room &amp; Assign Mentor Role</button>
               </form>` : ''}`;
         }
       } else if (view === 'friends') {
@@ -3396,10 +3245,7 @@
 
           ${friendsSubTab === 'list' ? `
             <div class="card-surface rounded-2xl p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-bold text-white">Connected Mutual Friends</h3>
-                <span class="text-[11px] text-slate-400">Tap any friend to open Overview &amp; Trade History overlay</span>
-              </div>
+              <h3 class="text-sm font-bold text-white">Connected Mutual Friends</h3>
               <input type="text" placeholder="Search by @username..." oninput="friendSearchQuery=this.value; renderWorkspaceFriendsList();" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2.5 text-xs text-white" />
               <div id="ws-friends-results" class="grid sm:grid-cols-2 gap-3"></div>
             </div>` : ''}
@@ -3408,27 +3254,20 @@
             <div class="grid lg:grid-cols-2 gap-5">
               <div class="card-surface rounded-2xl p-5 space-y-3">
                 <h3 class="text-sm font-bold text-white">Add Friend by Unique Username</h3>
-                <p class="text-[11px] text-slate-400">Only letters &amp; numbers allowed (3–20 chars).</p>
                 <form onsubmit="inviteFriendSubmit(event)" class="flex gap-2">
                   <input id="ws-friend-username" type="text" required pattern="[A-Za-z0-9]{3,20}" placeholder="trader123" class="flex-1 rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2.5 text-xs text-white" />
-                  <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold">Send Request</button>
+                  <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold">Send Request</button>
                 </form>
               </div>
               <div class="card-surface rounded-2xl p-5 space-y-3">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-sm font-bold text-white">Incoming &amp; Pending Requests</h3>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-600/20 text-brand-300">${incomingRequests.length} incoming</span>
-                </div>
+                <div class="flex items-center justify-between"><h3 class="text-sm font-bold text-white">Incoming &amp; Pending Requests</h3><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-600/20 text-brand-300">${incomingRequests.length} incoming</span></div>
                 <div id="ws-requests-results" class="space-y-2 max-h-64 overflow-y-auto"></div>
               </div>
             </div>` : ''}
 
           ${friendsSubTab === 'privacy' ? `
             <div class="card-surface rounded-2xl p-5 space-y-4 max-w-2xl">
-              <div>
-                <h3 class="text-sm font-bold text-white">What Friends Can See</h3>
-                <p class="text-[11px] text-slate-400">Hidden stats stay locked even inside your friend's overlay view.</p>
-              </div>
+              <h3 class="text-sm font-bold text-white">What Friends Can See</h3>
               <div class="space-y-3">${Object.entries(privacyPrefs).map(([k,item])=>`<div class="flex items-center justify-between text-xs py-1.5 border-b border-white/5"><span class="text-slate-200">${item.label}</span><div onclick="togglePrivacy('${k}'); switchAppView('friends');" class="toggle-switch ${item.on?'on':''}"><div class="toggle-knob"></div></div></div>`).join('')}</div>
               <button type="button" onclick="copyDiscordShareCard()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Copy Discord / Telegram Trade Recap</button>
             </div>` : ''}`;
@@ -3465,7 +3304,6 @@
                   <input id="profile-username-input" value="${userProfile.username}" ${userProfile.usernameChangesLeft <= 0 ? 'readonly' : ''} pattern="[A-Za-z0-9]{3,20}" class="flex-1 rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-sm text-white ${userProfile.usernameChangesLeft <= 0 ? 'opacity-60' : ''}" />
                   <button type="button" onclick="saveUniqueUsername()" ${userProfile.usernameChangesLeft <= 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white text-xs font-bold">Update</button>
                 </div>
-                <p class="text-[10px] text-slate-500 mt-1">Share <strong>@${userProfile.username}</strong> so friends can add you directly. Only words &amp; numbers (no spaces/symbols).</p>
               </div>
               <div>
                 <label class="text-xs text-slate-400 block mb-1">Google Email ID</label>
@@ -3482,8 +3320,8 @@
             </div>
             <div class="card-surface rounded-2xl p-6 space-y-4">
               <h3 class="text-base font-bold text-white">Your Storage &amp; Backups</h3>
-              <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-emerald-400">Your data stays in your storage.</strong> We stay transparent and never store or sell your private trading logs.</p>
-              <div class="p-3 rounded-xl bg-obsidian-950 border border-emerald-500/30 text-xs text-emerald-300">● Private Google Drive Sync Ready</div>
+              <p class="text-xs text-slate-300 leading-relaxed">Your trades and settings sync in real time with Cloud Firestore under your private Google account UID.</p>
+              <div class="p-3 rounded-xl bg-obsidian-950 border border-emerald-500/30 text-xs text-emerald-300">● Live Firestore Sync Active</div>
               <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Export JSON Backup</button>
                 <button type="button" onclick="openPrivacyModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold">Privacy Policy</button>
@@ -3494,12 +3332,7 @@
       } else if (view === 'challenges') {
         const commChallenges = getAllUserAccessibleChallenges().filter(c => c.kind === 'community');
         panel.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl font-extrabold text-white">Challenges &amp; Reports</h2>
-              <p class="text-xs text-slate-400">Personal challenges (custom visibility) &amp; invited-only Community challenges, each with its own report.</p>
-            </div>
-          </div>
+          <h2 class="text-2xl font-extrabold text-white">Challenges &amp; Reports</h2>
           <div class="flex gap-1.5 p-1 rounded-2xl bg-obsidian-900 border border-white/10 w-fit">
             <button type="button" onclick="challengesSubTab='personal'; switchAppView('challenges');" class="px-4 py-2 rounded-xl text-xs font-bold ${challengesSubTab==='personal'?'bg-brand-600 text-white':'text-slate-300 hover:bg-white/5'}">Personal Challenges (${personalChallenges.length})</button>
             <button type="button" onclick="challengesSubTab='community'; switchAppView('challenges');" class="px-4 py-2 rounded-xl text-xs font-bold ${challengesSubTab==='community'?'bg-brand-600 text-white':'text-slate-300 hover:bg-white/5'}">Community Challenges (${commChallenges.length})</button>
@@ -3508,7 +3341,7 @@
             <div class="grid lg:grid-cols-12 gap-5">
               <form onsubmit="createPersonalChallengeSubmit(event)" class="lg:col-span-5 card-surface rounded-2xl p-5 space-y-3 h-fit">
                 <h3 class="text-sm font-bold text-white">Create Personal Challenge</h3>
-                <input id="pch-title" required placeholder="e.g. 100 Days Challenge / $20 to $1K" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
+                <input id="pch-title" required placeholder="e.g. 100 Days Challenge" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
                 <div class="grid grid-cols-2 gap-2">
                   <select id="pch-goal" class="rounded-xl bg-obsidian-950 border border-white/15 px-2.5 py-2 text-xs text-white"><option>Consistency Days</option><option>Net R-Multiple</option><option>Win Rate</option></select>
                   <input id="pch-target" required placeholder="Target (e.g. +5R)" class="rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
@@ -3517,14 +3350,9 @@
                   <input id="pch-start" type="date" value="2026-12-01" class="rounded-xl bg-obsidian-950 border border-white/15 px-2.5 py-2 text-xs text-white" />
                   <input id="pch-end" type="date" value="2026-12-31" class="rounded-xl bg-obsidian-950 border border-white/15 px-2.5 py-2 text-xs text-white" />
                 </div>
-                <div>
-                  <label class="text-[11px] text-slate-400 block mb-1">Who can see this challenge report?</label>
-                  <select id="pch-visibility" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-2.5 py-2 text-xs text-white">
-                    <option>Private (Only Me)</option>
-                    <option>Connected Friends Only</option>
-                    <option>Custom @usernames</option>
-                  </select>
-                </div>
+                <select id="pch-visibility" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-2.5 py-2 text-xs text-white">
+                  <option>Private (Only Me)</option><option>Connected Friends Only</option><option>Custom @usernames</option>
+                </select>
                 <input id="pch-viewers" placeholder="If Custom: trader123, trader456" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ Create Personal Challenge</button>
               </form>
@@ -3535,33 +3363,25 @@
                   const cpnl = ct.reduce((s, t) => s + t.pnl, 0);
                   return `<div class="card-surface rounded-2xl p-5 space-y-2">
                     <div class="flex items-start justify-between gap-2">
-                      <div><h4 class="text-sm font-bold text-white">${ch.title}</h4><div class="text-[11px] text-slate-400">${ch.startDate} to ${ch.endDate} · Visibility: <strong class="text-brand-300">${ch.visibility}</strong>${ch.customViewers ? ' ('+ch.customViewers+')' : ''}</div></div>
+                      <div><h4 class="text-sm font-bold text-white">${ch.title}</h4><div class="text-[11px] text-slate-400">${ch.startDate} to ${ch.endDate} · Visibility: <strong class="text-brand-300">${ch.visibility}</strong></div></div>
                       <button type="button" onclick="deletePersonalChallenge('${ch.id}')" class="text-[10px] text-rose-400 hover:underline">Delete</button>
                     </div>
                     <div class="text-xs text-slate-300">Trades: <strong>${ct.length}</strong> · Net R: <strong class="${cr>=0?'text-emerald-400':'text-rose-400'}">${cr>=0?'+':''}${cr.toFixed(2)}R</strong> · P&amp;L: <strong class="${cpnl>=0?'text-emerald-400':'text-rose-400'}">${cpnl>=0?'+':'-'}$${Math.abs(cpnl)}</strong></div>
-                    <div class="flex flex-wrap gap-2 pt-1">
-                      <button type="button" onclick="selectedOverviewChallengeId='${ch.id}'; switchAppView('overview');" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-[11px] font-semibold">View in Overview</button>
-                      <button type="button" onclick="selectedReportChallengeId='${ch.id}'; switchAppView('reports');" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-[11px] font-bold">Open Report</button>
+                    <div class="flex gap-2 pt-1">
+                      <button type="button" onclick="selectedOverviewChallengeId='${ch.id}'; switchAppView('overview');" class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-[11px] font-semibold">View in Overview</button>
+                      <button type="button" onclick="selectedReportChallengeId='${ch.id}'; switchAppView('reports');" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white text-[11px] font-bold">Open Report</button>
                     </div>
                   </div>`;
-                }).join('') : '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-500">No personal challenges yet. Create one on the left with your own visibility settings!</div>'}
+                }).join('') : '<div class="card-surface rounded-2xl p-8 text-center text-xs text-slate-500">No personal challenges yet.</div>'}
               </div>
             </div>` : `
             <div class="grid md:grid-cols-2 gap-4">
-              ${commChallenges.length ? commChallenges.map(ch => {
-                const ct = filterTradesByChallenge(trades, ch.id);
-                const cr = ct.reduce((s, t) => s + t.r, 0);
-                return `<div class="card-surface rounded-2xl p-5 space-y-2 border border-brand-500/30">
+              ${commChallenges.length ? commChallenges.map(ch => `
+                <div class="card-surface rounded-2xl p-5 space-y-2 border border-brand-500/30">
                   <div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold text-white">${ch.title}</h4><span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-600/20 text-brand-300 font-bold">${ch.sourceLabel}</span></div>
                   <div class="text-xs text-slate-300">Goal: <strong>${ch.goal}</strong> · Target: <strong>${ch.target}</strong></div>
-                  <div class="text-[11px] text-slate-400">${ch.startDate} to ${ch.endDate} · Invited Only</div>
-                  <div class="text-xs text-slate-300">Your progress: <strong>${ct.length} trade(s)</strong> · <strong class="${cr>=0?'text-emerald-400':'text-rose-400'}">${cr>=0?'+':''}${cr.toFixed(2)}R</strong></div>
-                  <div class="flex gap-2 pt-1">
-                    <button type="button" onclick="selectedOverviewChallengeId='${ch.id}'; switchAppView('overview');" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-[11px] font-semibold">View in Overview</button>
-                    <button type="button" onclick="selectedReportChallengeId='${ch.id}'; switchAppView('reports');" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-[11px] font-bold">Open Challenge Report</button>
-                  </div>
-                </div>`;
-              }).join('') : '<div class="md:col-span-2 card-surface rounded-2xl p-8 text-center text-xs text-slate-500">No invited community challenges yet. Only members invited by the Mentor can see community challenge reports.</div>'}
+                  <button type="button" onclick="selectedReportChallengeId='${ch.id}'; switchAppView('reports');" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white text-[11px] font-bold">Open Challenge Report</button>
+                </div>`).join('') : '<div class="md:col-span-2 card-surface rounded-2xl p-8 text-center text-xs text-slate-500">No invited community challenges yet.</div>'}
             </div>`}`;
       } else if (view === 'reports') {
         const list = filterTradesByChallenge(getReportTrades(), selectedReportChallengeId);
@@ -3579,10 +3399,7 @@
 
         panel.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl font-extrabold text-white">Reports &amp; Share Card</h2>
-              <p class="text-xs text-slate-400">Daily, Weekly, and Custom Date Range reports with downloadable PNG share cards.</p>
-            </div>
+            <div><h2 class="text-2xl font-extrabold text-white">Reports &amp; Share Card</h2><p class="text-xs text-slate-400">Daily, Weekly, and Custom Date Range reports with downloadable PNG share cards.</p></div>
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="document.getElementById('csv-file-input').click()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white">Import CSV / HTML / XLSX</button>
               <button type="button" onclick="exportFilteredReportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">Export Filtered CSV</button>
@@ -3592,34 +3409,25 @@
           <div class="p-4 rounded-2xl bg-gradient-to-r from-brand-600/20 via-obsidian-900 to-emerald-500/15 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-0.5">
               <div class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Beta Offer · 100K Funded Account Giveaway</div>
-              <p class="text-xs text-slate-200">Qualify by completing both: <strong>Weekly Reports (${getWeeklyReportCount()} / 3 days)</strong> &amp; <strong>Invites/Referrals (${typeof demoReferrals !== 'undefined' ? demoReferrals : 0} / 5+ members)</strong>.</p>
+              <p class="text-xs text-slate-200">Weekly Reports (${getWeeklyReportCount()} / 3 days) &amp; Invites/Referrals (${typeof demoReferrals !== 'undefined' ? demoReferrals : 0} / 5+ members).</p>
             </div>
-            <div class="flex flex-wrap gap-2 items-center">
-              <button type="button" onclick="submitTodayReportForGiveaway()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Submit Today's Report</button>
-              <a href="https://discord.gg/sRVPNw3sh" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#5865F2]/25 hover:bg-[#5865F2]/40 border border-[#5865F2]/40 text-[#c7d2fe] text-xs font-bold">Discord Feedback</a>
-            </div>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-obsidian-900 border border-brand-500/30 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
-            <span><strong class="text-brand-400">Universal Importer:</strong> MT5 → export as <strong>.html</strong> or <strong>.xlsx</strong> (avoid .pdf). MT4 → <strong>.html</strong>. Tradovate, NinjaTrader, IBKR, Binance → <strong>.csv</strong>.</span>
+            <button type="button" onclick="submitTodayReportForGiveaway()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Submit Today's Report</button>
           </div>
 
           <div class="card-surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               <select onchange="selectedReportChallengeId=this.value; switchAppView('reports');" class="bg-obsidian-950 border border-white/15 rounded-lg px-2 py-1.5 text-xs text-white max-w-[200px]">
                 <option value="ALL" ${selectedReportChallengeId==='ALL'?'selected':''}>All (No Challenge)</option>
                 ${repChList.map(c => `<option value="${c.id}" ${selectedReportChallengeId===c.id?'selected':''}>[${c.kind==='community'?'Comm':'Pers'}] ${c.title}</option>`).join('')}
               </select>
-              <button type="button" onclick="setReportMode('daily')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${reportMode === 'daily' ? 'bg-brand-600 text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'}">Daily</button>
-              <button type="button" onclick="setReportMode('weekly')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${reportMode === 'weekly' ? 'bg-brand-600 text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'}">Weekly</button>
-              <button type="button" onclick="setReportMode('custom')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${reportMode === 'custom' ? 'bg-brand-600 text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10'}">Custom Range</button>
+              <button type="button" onclick="setReportMode('daily')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${reportMode === 'daily' ? 'bg-brand-600 text-white' : 'bg-white/5 text-slate-300'}">Daily</button>
+              <button type="button" onclick="setReportMode('weekly')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${reportMode === 'weekly' ? 'bg-brand-600 text-white' : 'bg-white/5 text-slate-300'}">Weekly</button>
+              <button type="button" onclick="setReportMode('custom')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${reportMode === 'custom' ? 'bg-brand-600 text-white' : 'bg-white/5 text-slate-300'}">Custom Range</button>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               ${reportMode === 'custom'
-                ? `<input id="rep-start" type="date" value="${reportStart}" onchange="updateReportDates()" class="bg-obsidian-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-white" />
-                   <span class="text-slate-400">to</span>
-                   <input id="rep-end" type="date" value="${reportEnd}" onchange="updateReportDates()" class="bg-obsidian-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-white" />`
-                : `<label class="text-slate-400">${reportMode === 'daily' ? 'Date:' : 'Week Ending:'}</label>
-                   <input id="rep-date" type="date" value="${reportDate}" onchange="updateReportDates()" class="bg-obsidian-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-white" />`}
+                ? `<input id="rep-start" type="date" value="${reportStart}" onchange="updateReportDates()" class="bg-obsidian-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-white" /><span class="text-slate-400">to</span><input id="rep-end" type="date" value="${reportEnd}" onchange="updateReportDates()" class="bg-obsidian-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-white" />`
+                : `<input id="rep-date" type="date" value="${reportDate}" onchange="updateReportDates()" class="bg-obsidian-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-white" />`}
             </div>
           </div>
 
@@ -3629,47 +3437,28 @@
             <div class="card-surface rounded-2xl p-4"><div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Profit Factor</div><div class="text-2xl font-black text-white mt-1">${rPf}</div></div>
             <div class="card-surface rounded-2xl p-4"><div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Trades / Net R</div><div class="text-2xl font-black text-white mt-1">${list.length} <span class="text-sm font-bold ${rR >= 0 ? 'text-emerald-400' : 'text-rose-400'}">(${rR >= 0 ? '+' : ''}${rR.toFixed(1)}R)</span></div></div>
           </div>
-          ${(() => {
-            const rbw = computeBestWorstDay(list);
-            return `<div class="grid grid-cols-2 gap-3">
-              <div class="card-surface rounded-2xl p-4"><div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Best Day</div><div class="text-xl font-black text-emerald-400 mt-0.5">${rbw.best ? `${rbw.best.pnl >= 0 ? '+' : '-'}$${Math.abs(rbw.best.pnl).toLocaleString()}` : '$0'} <span class="text-xs font-normal text-slate-400">${rbw.best ? rbw.best.date : ''}</span></div></div>
-              <div class="card-surface rounded-2xl p-4"><div class="text-[11px] uppercase tracking-wider text-rose-400 font-bold">Worst Day</div><div class="text-xl font-black text-rose-400 mt-0.5">${rbw.worst ? `${rbw.worst.pnl >= 0 ? '+' : '-'}$${Math.abs(rbw.worst.pnl).toLocaleString()}` : '$0'} <span class="text-xs font-normal text-slate-400">${rbw.worst ? rbw.worst.date : ''}</span></div></div>
-            </div>`;
-          })()}
 
           <div class="grid lg:grid-cols-12 gap-5">
             <div class="lg:col-span-6 card-surface rounded-2xl p-5 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base font-bold text-white">P&amp;L by Symbol</h3>
-                <div class="flex flex-wrap gap-1">${symKeys.length ? symKeys.map(s => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600/20 text-brand-300 border border-brand-500/30">${s}</span>`).join('') : '<span class="text-xs text-slate-500">No symbols</span>'}</div>
-              </div>
+              <h3 class="text-base font-bold text-white">P&amp;L by Symbol</h3>
               <div class="h-44 mb-3"><canvas id="report-equity-chart"></canvas></div>
               <div class="h-52"><canvas id="report-symbol-chart"></canvas></div>
-              <div class="pt-2 border-t border-white/10"><div class="text-xs font-bold text-slate-300 mb-2">Exact Profit / Loss per Pair</div>${renderPairBreakdownHTML(list)}</div>
-              <div class="overflow-x-auto border-t border-white/10 pt-3">
-                <table class="w-full text-xs text-left">
-                  <thead class="text-slate-400 border-b border-white/10"><tr><th class="py-1.5">Date</th><th>Symbol</th><th>Side</th><th>R</th><th class="text-right">P&amp;L</th></tr></thead>
-                  <tbody>
-                    ${list.length ? list.map(t => `<tr class="border-b border-white/5"><td class="py-1.5 text-slate-300">${t.date}</td><td class="font-semibold text-white">${t.symbol}</td><td class="${t.side === 'Long' ? 'text-emerald-400' : 'text-rose-400'}">${t.side}</td><td class="text-slate-300">${t.r >= 0 ? '+' : ''}${t.r}R</td><td class="text-right font-bold ${t.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${t.pnl >= 0 ? '+' : '-'}$${Math.abs(t.pnl)}</td></tr>`).join('') : '<tr><td colspan="5" class="py-6 text-center text-slate-500">No trades in selected period. Try Weekly, Custom Range, or pick another date.</td></tr>'}
-                  </tbody>
-                </table>
-              </div>
+              <div class="pt-2 border-t border-white/10">${renderPairBreakdownHTML(list)}</div>
             </div>
-
             <div class="lg:col-span-6 card-surface rounded-2xl p-5 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-base font-bold text-white">Shareable Report Card (PNG)</h3>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" id="share-hide-dollar-btn" onclick="toggleShareDollar()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-slate-200">${shareHideDollar ? 'Showing R-Multiple Only' : 'Hide $ (Show R Only)'}</button>
-                  <button type="button" onclick="shuffleShareQuote()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-slate-200">Shuffle Quote</button>
+                  <button type="button" id="share-hide-dollar-btn" onclick="toggleShareDollar()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">${shareHideDollar ? 'Showing R-Multiple Only' : 'Hide $ (Show R Only)'}</button>
+                  <button type="button" onclick="shuffleShareQuote()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold text-slate-200">Shuffle Quote</button>
                 </div>
               </div>
               <div class="rounded-xl overflow-hidden border border-white/10 bg-obsidian-950">
                 <canvas id="share-report-canvas" width="1080" height="1080" class="w-full h-auto block"></canvas>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadShareReportPNG()" class="flex-1 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> Download PNG Card</button>
-                <button type="button" onclick="copyShareQuote()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold">Copy Quote</button>
+                <button type="button" onclick="downloadShareReportPNG()" class="flex-1 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> Download PNG Card</button>
+                <button type="button" onclick="copyShareQuote()" class="px-4 py-2.5 rounded-xl bg-white/10 text-white text-xs font-semibold">Copy Quote</button>
               </div>
             </div>
           </div>`;
@@ -3689,29 +3478,20 @@
                   borderRadius: 8
                 }]
               },
-              options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                  x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-                  y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
-                }
-              }
+              options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { display: false } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } } } }
             });
           }
           drawEquityAndDailyCharts(list, 'report-equity-chart', null, 'rep');
           drawShareReportCard();
         }, 40);
       }
-      lucide.createIcons();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
     function toggleProductsMenu(e) {
       if (e) e.stopPropagation();
       const dd = document.getElementById('products-menu-dropdown');
-      if (!dd) return;
-      dd.classList.toggle('hidden');
+      if (dd) dd.classList.toggle('hidden');
     }
     function closeProductsMenu() {
       const dd = document.getElementById('products-menu-dropdown');
@@ -3720,19 +3500,15 @@
     document.addEventListener('click', (e) => {
       const dd = document.getElementById('products-menu-dropdown');
       if (!dd || dd.classList.contains('hidden')) return;
-      if (!dd.contains(e.target) && !e.target.closest('button[onclick^="toggleProductsMenu"]')) {
-        dd.classList.add('hidden');
-      }
+      if (!dd.contains(e.target) && !e.target.closest('button[onclick^="toggleProductsMenu"]')) dd.classList.add('hidden');
     });
 
     function signOutDemo() {
-      if (btTimer) { clearInterval(btTimer); btTimer = null; }
-      document.getElementById('logged-in-app').classList.add('hidden');
-      document.getElementById('nav-auth-label').textContent = 'Sign In';
-      showToast('Signed out — back to landing page.');
+      if (typeof window.firebaseSignOut === 'function') {
+        window.firebaseSignOut();
+      }
     }
 
-    // Brokers, FAQ & Modals
     function renderBrokers() {
       const q = (document.getElementById('broker-search').value || '').toLowerCase();
       document.getElementById('brokers-list').innerHTML = brokersList.filter(b => b.name.toLowerCase().includes(q) || b.type.toLowerCase().includes(q)).map(b => `
@@ -3752,12 +3528,11 @@
         </div>`).join('');
     }
     function handleDemoGoogleSignIn() {
-      document.getElementById('nav-auth-label').textContent = 'Dashboard';
-      document.getElementById('storage-badge').textContent = 'Storage: Google Drive Ready';
-      closeModal('auth-modal');
-      document.getElementById('logged-in-app').classList.remove('hidden');
-      switchAppView('overview');
-      showToast('Signed in! Previewing the post-login Trader Workspace.');
+      if (typeof window.firebaseGoogleSignIn === 'function') {
+        window.firebaseGoogleSignIn();
+      } else {
+        showToast('Firebase loading... 2 seconds wait panni try pannunga.');
+      }
     }
     const toggleMobileMenu = () => document.getElementById('mobile-menu').classList.toggle('hidden');
     const openAuthModal = () => document.getElementById('auth-modal').classList.remove('hidden');
@@ -3766,6 +3541,7 @@
     const openPrivacyModal = () => document.getElementById('privacy-modal').classList.remove('hidden');
     const openTermsModal = () => document.getElementById('terms-modal').classList.remove('hidden');
     const closeModal = id => document.getElementById(id).classList.add('hidden');
+    let btTimer = null;
 
     window.addEventListener('DOMContentLoaded', () => {
       renderPrivacyToggles();
@@ -3778,13 +3554,7 @@
       if (joinCode) {
         const foundComm = getAllCommunities().find(c => c.code.toUpperCase() === joinCode);
         if (foundComm) {
-          if (foundComm.requireApproval) {
-            if (!Array.isArray(foundComm.pendingMembers)) foundComm.pendingMembers = [];
-            if (!foundComm.pendingMembers.includes(userProfile.username)) foundComm.pendingMembers.push(userProfile.username);
-            showToast(`Join request sent to Mentor for "${foundComm.name}".`);
-          } else {
-            showToast(`Community invite detected: ${foundComm.name} (${joinCode}) — open Community to join!`);
-          }
+          showToast(`Community invite detected: ${foundComm.name} (${joinCode}) — open Community to join!`);
         }
       }
       const inv = (params.get('invite') || '').trim().replace(/^@/, '');
@@ -3794,11 +3564,11 @@
           showToast(`Friend invite detected from @${inv}! Open Friends tab to Accept.`);
         }
       }
-      lucide.createIcons();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
     });
   </script>
 
-  <!-- Friend Profile Overview & Trade History Overlay Modal (not fullscreen) -->
+  <!-- Friend Profile Overview & Trade History Overlay Modal -->
   <div id="friend-detail-modal" onclick="if(event.target===this) closeModal('friend-detail-modal')" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div id="friend-detail-body" class="w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-3xl bg-obsidian-900 border border-white/15 shadow-2xl p-5 sm:p-6"></div>
   </div>
@@ -3824,7 +3594,7 @@
     </div>
   </div>
 
-  <!-- Community Leave Confirmation Modal (1-step Member / 2-step Mentor Transfer) -->
+  <!-- Community Leave Confirmation Modal -->
   <div id="comm-leave-modal" onclick="if(event.target===this) closeModal('comm-leave-modal')" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl bg-obsidian-900 border border-rose-500/30 shadow-2xl p-6 space-y-4">
       <h3 id="leave-modal-title" class="text-lg font-extrabold text-white">Leave Community?</h3>
@@ -3840,13 +3610,13 @@
     </div>
   </div>
 
-  <!-- Custom Role & Access Permissions Modal (Mentor Only) -->
+  <!-- Custom Role & Access Permissions Modal -->
   <div id="comm-role-modal" onclick="if(event.target===this) closeModal('comm-role-modal')" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <form onsubmit="saveMemberCustomRole(event)" class="w-full max-w-md rounded-3xl bg-obsidian-900 border border-sky-500/30 shadow-2xl p-6 space-y-4">
       <h3 id="role-modal-title" class="text-lg font-extrabold text-white">Custom Role &amp; Access</h3>
       <div>
         <label class="text-xs text-slate-400 block mb-1">Custom Role Name</label>
-        <input id="role-modal-name" required placeholder="e.g. Co-Mentor, Analyst, Senior Trader" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
+        <input id="role-modal-name" required placeholder="e.g. Co-Mentor, Analyst" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-3 py-2 text-xs text-white" />
       </div>
       <div class="space-y-2.5 text-xs text-slate-200">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Access Permissions</div>
@@ -3862,7 +3632,7 @@
     </form>
   </div>
 
-  <!-- Add/Remove Community Members to Challenge Modal (Strict Community-Members-Only) -->
+  <!-- Add/Remove Community Members to Challenge Modal -->
   <div id="ch-add-member-modal" onclick="if(event.target===this) closeModal('ch-add-member-modal')" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md max-h-[80vh] overflow-y-auto rounded-3xl bg-obsidian-900 border border-emerald-500/30 shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between gap-2">
@@ -3875,5 +3645,184 @@
       <div id="ch-mem-modal-list" class="space-y-2"></div>
     </div>
   </div>
+
+  <!-- Real Firebase Auth + Firestore Real-Time Sync Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDoc,
+      deleteDoc,
+      onSnapshot,
+      writeBatch,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDLkOHwz-FxjR2WjYAgLilB0wzFiO_O4ZI",
+      authDomain: "fundatrix-journal.firebaseapp.com",
+      projectId: "fundatrix-journal",
+      storageBucket: "fundatrix-journal.firebasestorage.app",
+      messagingSenderId: "718610273980",
+      appId: "1:718610273980:web:3f028576ea7076e9cde2b9",
+      measurementId: "G-G08JT48TDT"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let unsubscribeTrades = null;
+    let unsubscribeUserDoc = null;
+
+    window.firebaseGoogleSignIn = async function () {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (error) {
+        console.error("Google Sign-In error:", error.code, error.message);
+        showToast("Sign-in fail: " + error.message);
+      }
+    };
+
+    window.firebaseSignOut = async function () {
+      if (unsubscribeTrades) { unsubscribeTrades(); unsubscribeTrades = null; }
+      if (unsubscribeUserDoc) { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
+      if (btTimer) { clearInterval(btTimer); btTimer = null; }
+      await signOut(auth);
+      showToast("Signed out.");
+    };
+
+    window.fbSaveTrade = async function (tradeData) {
+      if (!currentUser) {
+        showToast("First Google account-la Sign In pannunga!");
+        return;
+      }
+      const tradeId = String(tradeData.id || Date.now());
+      const ref = doc(db, "users", currentUser.uid, "trades", tradeId);
+      await setDoc(ref, {
+        ...tradeData,
+        id: tradeId,
+        createdAt: serverTimestamp()
+      });
+      showToast("Trade saved & synced to cloud!");
+    };
+
+    window.fbSaveBatchTrades = async function (importedList) {
+      if (!currentUser) {
+        showToast("First Google account-la Sign In pannunga!");
+        return;
+      }
+      const batch = writeBatch(db);
+      importedList.forEach((t, idx) => {
+        const tid = String(Date.now() + idx + Math.floor(Math.random() * 1000));
+        const ref = doc(db, "users", currentUser.uid, "trades", tid);
+        batch.set(ref, {
+          ...t,
+          id: tid,
+          createdAt: serverTimestamp()
+        });
+      });
+      await batch.commit();
+      showToast(`Imported & synced ${importedList.length} trade(s) to cloud!`);
+    };
+
+    window.fbDeleteTrade = async function (tradeId) {
+      if (!currentUser) return;
+      await deleteDoc(doc(db, "users", currentUser.uid, "trades", String(tradeId)));
+      showToast("Trade deleted from cloud.");
+    };
+
+    window.fbSyncUserDoc = async function () {
+      if (!currentUser) return;
+      await setDoc(doc(db, "users", currentUser.uid), {
+        name: userProfile.name,
+        username: userProfile.username,
+        usernameChangesLeft: userProfile.usernameChangesLeft,
+        email: currentUser.email,
+        tradingAccounts,
+        personalChallenges,
+        weeklySubmittedDates,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+
+      if (user) {
+        userProfile.name = user.displayName || userProfile.name;
+        userProfile.email = user.email || "";
+        updateProfileUI();
+
+        document.getElementById("nav-auth-label").textContent = "Dashboard";
+        const badge = document.getElementById("storage-badge");
+        if (badge) badge.textContent = "Cloud Sync: Live (Firestore)";
+        closeModal("auth-modal");
+        document.getElementById("logged-in-app").classList.remove("hidden");
+        switchAppView("overview");
+
+        const userDocRef = doc(db, "users", user.uid);
+        const snap = await getDoc(userDocRef);
+        if (!snap.exists()) {
+          await window.fbSyncUserDoc();
+        }
+
+        if (unsubscribeUserDoc) unsubscribeUserDoc();
+        unsubscribeUserDoc = onSnapshot(userDocRef, (d) => {
+          if (!d.exists()) return;
+          const data = d.data();
+          if (data.name) userProfile.name = data.name;
+          if (data.username) userProfile.username = data.username;
+          if (typeof data.usernameChangesLeft === "number") userProfile.usernameChangesLeft = data.usernameChangesLeft;
+          if (Array.isArray(data.tradingAccounts) && data.tradingAccounts.length) tradingAccounts = data.tradingAccounts;
+          if (Array.isArray(data.personalChallenges)) personalChallenges = data.personalChallenges;
+          if (Array.isArray(data.weeklySubmittedDates)) weeklySubmittedDates = data.weeklySubmittedDates;
+          updateProfileUI();
+        });
+
+        const tradesRef = collection(db, "users", user.uid, "trades");
+        const q = query(tradesRef, orderBy("createdAt", "asc"));
+        if (unsubscribeTrades) unsubscribeTrades();
+        unsubscribeTrades = onSnapshot(q, (snapshot) => {
+          trades = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderDashboard();
+          const activeBtn = document.querySelector(".app-nav-btn.bg-brand-600");
+          if (activeBtn && !document.getElementById("logged-in-app").classList.contains("hidden")) {
+            if (["overview", "trades", "reports", "challenges", "prop"].includes(activeBtn.dataset.view)) {
+              switchAppView(activeBtn.dataset.view);
+            }
+          }
+        }, (error) => {
+          console.error("Firestore sync error:", error);
+          showToast("Sync error: Check Firestore rules.");
+        });
+
+        showToast(`Signed in as ${user.email}`);
+      } else {
+        if (unsubscribeTrades) { unsubscribeTrades(); unsubscribeTrades = null; }
+        if (unsubscribeUserDoc) { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
+        trades = [];
+        renderDashboard();
+        document.getElementById("logged-in-app")?.classList.add("hidden");
+        document.getElementById("nav-auth-label").textContent = "Sign In";
+        const badge = document.getElementById("storage-badge");
+        if (badge) badge.textContent = "Storage: Sign in to sync";
+      }
+    });
+  </script>
 </body>
 </html>
