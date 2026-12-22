@@ -2575,13 +2575,18 @@
 
     window.fbSaveTrade = async function (tradeData) {
       if (!currentUser) return showToast("First Google Sign-In pannunga!");
-      const tradeId = String(tradeData.id || Date.now());
-      await setDoc(doc(db, "users", currentUser.uid, "trades", tradeId), {
-        ...tradeData,
-        id: tradeId,
-        createdAt: serverTimestamp()
-      });
-      showToast("Trade saved & synced to cloud!");
+      try {
+        const tradeId = String(tradeData.id || Date.now());
+        await setDoc(doc(db, "users", currentUser.uid, "trades", tradeId), {
+          ...tradeData,
+          id: tradeId,
+          createdAt: serverTimestamp()
+        });
+        showToast("Trade saved & synced to cloud!");
+      } catch (err) {
+        console.error("Save trade error:", err);
+        showToast("Save failed: " + (err.code || err.message));
+      }
     };
 
     window.fbSaveBatchTrades = async function (importedList) {
